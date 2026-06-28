@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Pillars of the Empire — The Codex of Emperor Daemon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --obsidian:#0a0a0d;
+    --obsidian-2:#06060a;
+    --gold-light:#f7ecbf;
+    --gold:#d8b24a;
+    --gold-deep:#9b7a2a;
+    --gold-shadow:#6f561c;
+    --gold-text:#e6d49b;
+    --gold-faint:rgba(216,178,74,.16);
+    --rule:rgba(216,178,74,.30);
+    --rule-soft:rgba(216,178,74,.14);
+    --meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21'%3E%3Cpath d='M0,21V0h21v15H6V6h9v9' fill='none' stroke='%23b89233' stroke-width='2.4'/%3E%3C/svg%3E");
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+  body{
+    margin:0;
+    color:var(--gold-text);
+    background-color:var(--obsidian-2);
+    background-image:
+      radial-gradient(120% 70% at 50% -8%, rgba(120,98,46,.10), transparent 60%),
+      radial-gradient(100% 55% at 50% 118%, rgba(90,40,18,.08), transparent 60%),
+      radial-gradient(150% 110% at 50% 45%, transparent 52%, rgba(0,0,0,.78) 100%),
+      linear-gradient(180deg,#0c0c10 0%, #07070a 60%, #050507 100%);
+    background-attachment:fixed;
+    font-family:"Cormorant Garamond",Georgia,serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+
+  /* obsidian sheen + grain, fixed behind everything */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      repeating-linear-gradient(116deg, rgba(255,255,255,.013) 0 1px, transparent 1px 8px),
+      radial-gradient(55% 38% at 28% 18%, rgba(96,84,140,.06), transparent 70%),
+      radial-gradient(48% 36% at 76% 66%, rgba(34,96,76,.05), transparent 70%);
+    mix-blend-mode:screen;opacity:.9;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ----- The shaft: one colossal fluted column, content descends through it ----- */
+  .shaft{
+    position:relative;z-index:1;
+    max-width:880px;margin:0 auto;
+    padding:0 clamp(34px,7vw,86px) 7rem;
+  }
+  .shaft::before,.shaft::after{
+    content:"";position:absolute;top:0;bottom:0;width:24px;pointer-events:none;opacity:.85;
+    background:repeating-linear-gradient(90deg,
+      rgba(0,0,0,.9) 0 1px,
+      rgba(30,30,36,.75) 1px 5px,
+      rgba(216,178,74,.16) 6px 7px,
+      rgba(30,30,36,.75) 8px 12px,
+      rgba(0,0,0,.9) 12px 13px);
+  }
+  .shaft::before{left:2px;}
+  .shaft::after{right:2px;}
+  @media (max-width:640px){.shaft::before,.shaft::after{display:none;}}
+
+  /* shared carved-gold inscription */
+  .carve{
+    background:linear-gradient(177deg,#fbf2cf 0%,#ecce67 26%,#cf9f33 58%,#8d6a1f 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(0,0,0,.85)) drop-shadow(0 2px 4px rgba(0,0,0,.55));
+  }
+
+  /* ----- Crown of the hall ----- */
+  .crown{padding:clamp(54px,10vw,120px) 0 0;text-align:center;}
+  .frieze{
+    height:21px;width:100%;
+    background:var(--meander) repeat-x left center;
+    opacity:.62;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+            mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+  }
+  .crown .overline{
+    font-family:"Cinzel",serif;font-weight:600;
+    letter-spacing:.62em;text-indent:.62em;
+    font-size:clamp(10px,1.7vw,13px);
+    color:var(--gold-deep);margin:clamp(26px,4vw,40px) 0 clamp(14px,2vw,20px);
+  }
+  .crown h1{
+    font-family:"Cinzel Decorative","Cinzel",serif;font-weight:900;
+    font-size:clamp(34px,8.4vw,82px);line-height:1.02;
+    letter-spacing:.02em;margin:0;
+  }
+  .crown .sub{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:clamp(15px,2.6vw,22px);letter-spacing:.06em;
+    color:var(--gold-text);margin:clamp(18px,3vw,26px) auto 0;max-width:34ch;
+    line-height:1.5;
+  }
+  .crown .cornice{
+    width:min(58%,360px);height:1px;margin:clamp(30px,5vw,46px) auto clamp(8px,2vw,14px);
+    background:linear-gradient(90deg,transparent,var(--gold) 22%,var(--gold) 78%,transparent);
+    box-shadow:0 1px 0 rgba(0,0,0,.7);
+  }
+  .crown .cornice.thin{width:min(40%,240px);height:1px;opacity:.6;margin-top:0;}
+
+  /* ----- Directory: the order of pillars ----- */
+  .directory{margin:clamp(56px,9vw,104px) 0 0;}
+  .directory h2,.book-gloss-head{
+    font-family:"Cinzel",serif;font-weight:700;text-align:center;
+    font-size:clamp(15px,2.6vw,20px);letter-spacing:.34em;text-indent:.34em;
+    margin:0 0 clamp(26px,4vw,40px);
+  }
+  .pillar-list{list-style:none;margin:0 auto;padding:0;max-width:560px;
+    counter-reset:none;}
+  .pillar-list li{margin:0;}
+  .pillar-list a{
+    display:flex;align-items:baseline;gap:1em;text-decoration:none;
+    padding:.62em 0;border-bottom:1px solid var(--rule-soft);
+    color:var(--gold-text);transition:color .25s,letter-spacing .25s;
+  }
+  .pillar-list a:hover,.pillar-list a:focus-visible{
+    color:var(--gold-light);outline:none;
+  }
+  .pillar-list a:focus-visible{outline:1px solid var(--rule);outline-offset:4px;}
+  .pillar-list .num{
+    font-family:"Cinzel",serif;font-weight:600;color:var(--gold-deep);
+    letter-spacing:.1em;min-width:3.4em;text-align:right;font-size:.84em;flex:none;
+  }
+  .pillar-list .nm{
+    font-family:"Cinzel",serif;font-weight:500;letter-spacing:.12em;
+    font-size:clamp(13px,2.1vw,16px);
+  }
+  .pillar-list a:hover .nm{letter-spacing:.16em;}
+
+  /* ----- Drum joint: the ring where two stacked drums meet ----- */
+  .joint{position:relative;margin:clamp(70px,11vw,128px) 0 clamp(34px,5vw,58px);text-align:center;}
+  .joint .seam{
+    height:30px;position:relative;
+    background:linear-gradient(180deg,
+      rgba(247,236,191,.0) 0,
+      rgba(247,236,191,.55) 8px,
+      rgba(247,236,191,.55) 9px,
+      rgba(0,0,0,.92) 11px,
+      rgba(14,14,18,.95) 18px,
+      rgba(120,98,46,.22) 26px,
+      transparent 30px);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.92);
+  }
+  .joint .seam::before{
+    content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);
+    width:min(74%,520px);height:9px;
+    background:linear-gradient(90deg,transparent,var(--gold) 14%,var(--gold-light) 50%,var(--gold) 86%,transparent);
+    box-shadow:0 0 8px rgba(216,178,74,.35);
+  }
+  .bead{
+    height:11px;margin:14px auto 0;width:min(64%,440px);
+    background:radial-gradient(circle at 6px 50%, var(--gold) 0 2.4px, transparent 2.9px) repeat-x left center;
+    background-size:13px 11px;opacity:.78;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+            mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+  }
+  .flame{margin:clamp(22px,3.4vw,34px) auto clamp(6px,1.4vw,12px);display:block;width:26px;height:34px;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));}
+
+  /* ----- Book capital (head of each drum) ----- */
+  .book{scroll-margin-top:clamp(20px,7vh,64px);}
+  .book-capital{text-align:center;margin:0 0 clamp(40px,6vw,72px);}
+  .book-capital .book-no{
+    font-family:"Cinzel",serif;font-weight:600;letter-spacing:.5em;text-indent:.5em;
+    font-size:clamp(11px,1.8vw,14px);color:var(--gold-deep);margin-bottom:clamp(12px,2vw,18px);
+  }
+  .book-capital .book-title{
+    font-family:"Cinzel",serif;font-weight:800;
+    font-size:clamp(23px,5.4vw,48px);line-height:1.06;letter-spacing:.03em;margin:0;
+  }
+  .book-capital .book-gloss{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:clamp(15px,2.5vw,21px);color:var(--gold-text);letter-spacing:.05em;
+    margin:clamp(12px,2vw,18px) auto 0;max-width:36ch;line-height:1.45;
+  }
+  .book-capital .book-epi{
+    font-family:"Cinzel",serif;font-weight:500;
+    font-size:clamp(12px,1.9vw,15px);letter-spacing:.22em;text-indent:.22em;
+    color:var(--gold-deep);margin:clamp(14px,2.4vw,22px) auto 0;line-height:1.6;max-width:40ch;
+    text-transform:uppercase;
+  }
+
+  /* ----- Preamble ----- */
+  .preamble{scroll-margin-top:clamp(20px,7vh,64px);margin-top:clamp(60px,9vw,108px);text-align:center;}
+  .preamble .label{
+    font-family:"Cinzel",serif;font-weight:700;letter-spacing:.4em;text-indent:.4em;
+    font-size:clamp(14px,2.4vw,19px);margin-bottom:clamp(28px,4vw,44px);
+  }
+  .preamble p{
+    font-size:clamp(16px,2.3vw,20px);line-height:1.78;color:var(--gold-text);
+    margin:0 auto clamp(16px,2.4vw,22px);max-width:60ch;
+    text-shadow:0 1px 1px rgba(0,0,0,.6);
+  }
+  .preamble .latin{font-family:"Cinzel",serif;font-weight:600;letter-spacing:.04em;font-style:normal;}
+  .oath{
+    margin:clamp(38px,5vw,58px) auto 0;max-width:46ch;
+    display:flex;flex-direction:column;gap:.65em;
+  }
+  .oath span{
+    font-family:"Cinzel",serif;font-weight:700;
+    font-size:clamp(15px,2.6vw,22px);letter-spacing:.14em;line-height:1.3;
+  }
+
+  /* ----- Titles, Chapters, Articles ----- */
+  .title-block{scroll-margin-top:clamp(20px,7vh,64px);margin-top:clamp(48px,7vw,82px);}
+  .title-head{text-align:center;margin:0 0 clamp(8px,1.6vw,14px);}
+  .title-head .t-label{
+    font-family:"Cinzel",serif;font-weight:600;letter-spacing:.36em;text-indent:.36em;
+    font-size:clamp(11px,1.8vw,14px);color:var(--gold-deep);display:block;margin-bottom:.7em;
+  }
+  .title-head .t-name{
+    font-family:"Cinzel",serif;font-weight:700;
+    font-size:clamp(18px,3.4vw,29px);line-height:1.12;letter-spacing:.03em;margin:0;
+  }
+  .title-rule{width:min(46%,300px);height:1px;margin:clamp(16px,2.4vw,22px) auto clamp(26px,4vw,40px);
+    background:linear-gradient(90deg,transparent,var(--gold-deep) 30%,var(--gold-deep) 70%,transparent);opacity:.7;}
+
+  .chapter-head{
+    display:flex;align-items:center;gap:1.2em;
+    margin:clamp(30px,4.6vw,48px) 0 clamp(18px,2.6vw,26px);
+  }
+  .chapter-head::before,.chapter-head::after{
+    content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--rule),transparent);
+  }
+  .chapter-head h4{
+    font-family:"Cinzel",serif;font-weight:600;text-transform:uppercase;
+    font-size:clamp(12px,2vw,16px);letter-spacing:.2em;color:var(--gold-text);
+    margin:0;text-align:center;white-space:nowrap;
+  }
+  .chapter-head h4 .c-no{color:var(--gold-deep);}
+
+  .article{
+    font-size:clamp(16px,2.25vw,19.5px);line-height:1.72;color:var(--gold-text);
+    margin:0 0 clamp(13px,1.9vw,18px);text-shadow:0 1px 1px rgba(0,0,0,.55);
+    padding-left:2.7em;text-indent:-2.7em;
+  }
+  .article .art-no{
+    font-family:"Cinzel",serif;font-weight:600;color:var(--gold);
+    font-size:.82em;letter-spacing:.08em;margin-right:.85em;
+  }
+  .article.lead{margin-bottom:clamp(6px,1vw,9px);}
+  .clauses{list-style:none;margin:0 0 clamp(16px,2.4vw,22px);padding:0 0 0 3.3em;}
+  .clauses li{
+    position:relative;font-size:clamp(15px,2.1vw,18.5px);line-height:1.62;
+    color:var(--gold-text);margin:.42em 0;text-shadow:0 1px 1px rgba(0,0,0,.5);
+  }
+  .clauses li::before{
+    content:"";position:absolute;left:-1.5em;top:.72em;width:6px;height:6px;
+    background:var(--gold);transform:rotate(45deg);opacity:.85;
+    box-shadow:0 0 4px rgba(216,178,74,.4);
+  }
+
+  /* ----- Carved table ----- */
+  .table-wrap{overflow-x:auto;margin:clamp(22px,3.4vw,34px) 0;
+    -webkit-overflow-scrolling:touch;}
+  table.codex{width:100%;border-collapse:collapse;min-width:440px;}
+  table.codex caption{
+    font-family:"Cinzel",serif;font-weight:600;letter-spacing:.2em;text-indent:.2em;
+    font-size:clamp(11px,1.8vw,14px);color:var(--gold-deep);text-transform:uppercase;
+    padding-bottom:1em;
+  }
+  table.codex th{
+    font-family:"Cinzel",serif;font-weight:600;text-transform:uppercase;
+    font-size:clamp(11px,1.7vw,13.5px);letter-spacing:.13em;color:var(--gold);
+    text-align:left;padding:.7em 1.1em;border-bottom:1px solid var(--gold);
+    white-space:nowrap;
+  }
+  table.codex td{
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(15px,2.05vw,18px);color:var(--gold-text);
+    padding:.74em 1.1em;border-bottom:1px solid var(--rule-soft);vertical-align:top;
+    text-shadow:0 1px 1px rgba(0,0,0,.5);
+  }
+  table.codex td:first-child{font-family:"Cinzel",serif;font-weight:500;font-size:.92em;letter-spacing:.04em;color:var(--gold-light);white-space:nowrap;}
+  table.codex tr:last-child td{border-bottom:none;}
+
+  /* ----- The seal at the far end ----- */
+  .seal{scroll-margin-top:clamp(20px,7vh,64px);text-align:center;margin-top:clamp(90px,14vw,170px);}
+  .seal .dictum{
+    font-family:"Cinzel",serif;font-weight:800;
+    font-size:clamp(20px,4.4vw,40px);letter-spacing:.06em;line-height:1.25;margin:0;
+  }
+  .seal .signature{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:clamp(15px,2.4vw,21px);line-height:1.6;color:var(--gold-text);
+    margin:clamp(26px,4vw,40px) auto 0;max-width:44ch;letter-spacing:.04em;
+  }
+  .seal .signature strong{font-style:normal;font-weight:600;letter-spacing:.06em;}
+
+  /* ----- Fixed colonnade index control ----- */
+  .pillars-toggle{
+    position:fixed;top:clamp(14px,2.4vw,22px);right:clamp(14px,2.4vw,22px);z-index:50;
+    font-family:"Cinzel",serif;font-weight:600;letter-spacing:.18em;
+    font-size:clamp(10px,1.5vw,12px);color:var(--gold-text);
+    background:rgba(8,8,11,.82);border:1px solid var(--rule);
+    padding:.7em 1.1em .7em 2.4em;cursor:pointer;
+    backdrop-filter:blur(4px);transition:color .25s,border-color .25s,background .25s;
+  }
+  .pillars-toggle::before{
+    content:"";position:absolute;left:1em;top:50%;transform:translateY(-50%);
+    width:11px;height:13px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0 2px, transparent 2px 4px);
+  }
+  .pillars-toggle:hover,.pillars-toggle:focus-visible{color:var(--gold-light);border-color:var(--gold);outline:none;background:rgba(12,12,16,.92);}
+
+  .nav-overlay{
+    position:fixed;inset:0;z-index:60;display:none;
+    background:rgba(3,3,5,.86);backdrop-filter:blur(6px);
+    overflow-y:auto;padding:clamp(64px,10vh,110px) clamp(20px,5vw,40px) 6vh;
+  }
+  .nav-overlay.open{display:block;}
+  .nav-panel{max-width:560px;margin:0 auto;}
+  .nav-panel .nav-head{
+    font-family:"Cinzel",serif;font-weight:700;text-align:center;
+    letter-spacing:.34em;text-indent:.34em;font-size:clamp(14px,2.4vw,19px);
+    margin:0 0 clamp(28px,4vw,42px);
+  }
+  .nav-close{
+    position:fixed;top:clamp(14px,2.4vw,22px);right:clamp(14px,2.4vw,22px);z-index:61;
+    font-family:"Cinzel",serif;font-weight:600;letter-spacing:.16em;font-size:clamp(10px,1.5vw,12px);
+    color:var(--gold-text);background:rgba(8,8,11,.82);border:1px solid var(--rule);
+    padding:.7em 1.1em;cursor:pointer;transition:color .25s,border-color .25s;
+  }
+  .nav-close:hover,.nav-close:focus-visible{color:var(--gold-light);border-color:var(--gold);outline:none;}
+
+  @media (max-width:640px){
+    .article{padding-left:0;text-indent:0;}
+    .article .art-no{display:inline;}
+    .clauses{padding-left:1.4em;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="flGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf2cf"/>
+      <stop offset=".45" stop-color="#e7c75a"/>
+      <stop offset="1" stop-color="#9b7a2a"/>
+    </linearGradient>
+    <symbol id="flameSym" viewBox="0 0 26 34">
+      <path d="M13 0c2 6 7 8 7 15 0 3-1 5-3 7 1-3 0-6-2-7 1 5-3 7-3 11 0 2 1 3 2 4-4-1-7-4-7-9 0-6 6-9 4-16 2 1 3 3 3 6 2-2 2-6-1-9 0 0 1-1 0-2z" fill="url(#flGrad)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<button class="pillars-toggle" id="openNav" aria-haspopup="dialog" aria-controls="navOverlay">The Pillars</button>
+
+<div class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="The order of the law">
+  <button class="nav-close" id="closeNav">Return</button>
+  <nav class="nav-panel">
+    <p class="nav-head carve">The Order of the Law</p>
+    <ul class="pillar-list" id="navList">
+      <li><a href="#preamble"><span class="num">—</span><span class="nm">Preamble</span></a></li>
+      <li><a href="#book-1"><span class="num">I.</span><span class="nm">De Imperatoria Maiestate</span></a></li>
+      <li><a href="#book-2"><span class="num">II.</span><span class="nm">Constitutional Law</span></a></li>
+      <li><a href="#book-3"><span class="num">III.</span><span class="nm">Criminal Law</span></a></li>
+      <li><a href="#book-4"><span class="num">IV.</span><span class="nm">Property &amp; Inheritance Law</span></a></li>
+      <li><a href="#book-5"><span class="num">V.</span><span class="nm">Family Law</span></a></li>
+      <li><a href="#book-6"><span class="num">VI.</span><span class="nm">Commercial Law</span></a></li>
+      <li><a href="#book-7"><span class="num">VII.</span><span class="nm">Court System &amp; Procedure</span></a></li>
+      <li><a href="#book-8"><span class="num">VIII.</span><span class="nm">Administrative Law</span></a></li>
+      <li><a href="#book-9"><span class="num">IX.</span><span class="nm">Religious Law</span></a></li>
+      <li><a href="#book-10"><span class="num">X.</span><span class="nm">Military Law</span></a></li>
+      <li><a href="#book-11"><span class="num">XI.</span><span class="nm">Slavery Prohibition</span></a></li>
+      <li><a href="#book-12"><span class="num">XII.</span><span class="nm">Maritime Law</span></a></li>
+      <li><a href="#book-13"><span class="num">XIII.</span><span class="nm">Emergency Powers</span></a></li>
+      <li><a href="#book-14"><span class="num">XIV.</span><span class="nm">Citizenship &amp; Naturalization</span></a></li>
+      <li><a href="#book-15"><span class="num">XV.</span><span class="nm">Diplomatic Law</span></a></li>
+      <li><a href="#book-16"><span class="num">XVI.</span><span class="nm">Penal Class Rights</span></a></li>
+      <li><a href="#book-17"><span class="num">XVII.</span><span class="nm">Public Assembly</span></a></li>
+      <li><a href="#appendices"><span class="num">&divide;</span><span class="nm">Appendices &amp; Concordance</span></a></li>
+      <li><a href="#seal"><span class="num">✦</span><span class="nm">The Seal of the Founder</span></a></li>
+    </ul>
+  </nav>
+</div>
+
+<main class="shaft" id="top">
+
+  <!-- ===================== CROWN ===================== -->
+  <header class="crown">
+    <div class="frieze"></div>
+    <p class="overline">The Empire of New Valyria</p>
+    <h1 class="carve">The Pillars<br>of the Empire</h1>
+    <div class="cornice"></div>
+    <div class="cornice thin"></div>
+    <p class="sub">The Codex of Emperor Daemon, First of His Name &mdash; Restorer of the Freehold</p>
+  </header>
+
+  <!-- ===================== DIRECTORY ===================== -->
+  <section class="directory" aria-label="The order of the pillars">
+    <h2 class="carve">The Seventeen Pillars</h2>
+    <ul class="pillar-list">
+      <li><a href="#book-1"><span class="num">Book I</span><span class="nm">De Imperatoria Maiestate — On Imperial Majesty</span></a></li>
+      <li><a href="#book-2"><span class="num">Book II</span><span class="nm">Constitutional Law</span></a></li>
+      <li><a href="#book-3"><span class="num">Book III</span><span class="nm">Criminal Law</span></a></li>
+      <li><a href="#book-4"><span class="num">Book IV</span><span class="nm">Property &amp; Inheritance Law</span></a></li>
+      <li><a href="#book-5"><span class="num">Book V</span><span class="nm">Family Law</span></a></li>
+      <li><a href="#book-6"><span class="num">Book VI</span><span class="nm">Commercial Law</span></a></li>
+      <li><a href="#book-7"><span class="num">Book VII</span><span class="nm">Court System &amp; Procedure</span></a></li>
+      <li><a href="#book-8"><span class="num">Book VIII</span><span class="nm">Administrative Law</span></a></li>
+      <li><a href="#book-9"><span class="num">Book IX</span><span class="nm">Religious Law</span></a></li>
+      <li><a href="#book-10"><span class="num">Book X</span><span class="nm">Military Law</span></a></li>
+      <li><a href="#book-11"><span class="num">Book XI</span><span class="nm">Slavery Prohibition</span></a></li>
+      <li><a href="#book-12"><span class="num">Book XII</span><span class="nm">Maritime Law</span></a></li>
+      <li><a href="#book-13"><span class="num">Book XIII</span><span class="nm">Emergency Powers</span></a></li>
+      <li><a href="#book-14"><span class="num">Book XIV</span><span class="nm">Citizenship &amp; Naturalization</span></a></li>
+      <li><a href="#book-15"><span class="num">Book XV</span><span class="nm">Diplomatic Law</span></a></li>
+      <li><a href="#book-16"><span class="num">Book XVI</span><span class="nm">Penal Class Rights</span></a></li>
+      <li><a href="#book-17"><span class="num">Book XVII</span><span class="nm">Public Assembly</span></a></li>
+    </ul>
+  </section>
+
+  <!-- ===================== PREAMBLE ===================== -->
+  <section class="preamble" id="preamble">
+    <p class="label carve">Preamble</p>
+    <p>Let it be known to all who read these words that the law of New Valyria flows from the Emperor's word. What the Emperor speaks becomes law, and once spoken, becomes precedent binding upon all judges, magistrates, governors, and officials throughout the realm.</p>
+    <p>This Codex represents the collected judgments, principles, and decrees of Emperor Daemon, compiled for the governance of an empire built to endure for generations. These laws may only be altered by future Emperors with the consent of ninety percent of the Imperial Council and seventy percent of the Imperial Senate.</p>
+    <p>The First Pillar of this Codex &mdash; <span class="latin">De Imperatoria Maiestate</span> &mdash; stands above all others. It defines the sacred status of the Blood of the Dragon, from which all imperial authority flows. Let no man mistake the order: the Emperor and his blood come first, and from them descends all law that governs lesser men.</p>
+    <div class="oath">
+      <span class="carve">Let the old gods of Valyria witness these laws.</span>
+      <span class="carve">Let dragonfire seal them.</span>
+      <span class="carve">Let blood enforce them.</span>
+    </div>
+  </section>
+
+  <!-- ===================== DRUM JOINT → BOOK I ===================== -->
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <!-- ===================== BOOK I ===================== -->
+  <section class="book" id="book-1">
+    <div class="book-capital">
+      <p class="book-no">The First Pillar</p>
+      <h3 class="book-title carve">De Imperatoria Maiestate</h3>
+      <p class="book-gloss">On Imperial Majesty</p>
+      <p class="book-epi">The First Pillar of Law &middot; The Doctrine from Which All Authority Flows</p>
+    </div>
+
+    <!-- Title I -->
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the First</span>
+        <h3 class="t-name carve">The Doctrine of Targaryen Exceptionalism</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Fundamental Principle</h4></div>
+      <p class="article"><span class="art-no">1.</span>The Blood of the Dragon is above the laws of gods and men. Members of House Targaryen may be judged only by the Emperor.</p>
+      <p class="article"><span class="art-no">2.</span>No court, no Senate, no Council, no tribunal may try a Targaryen. No law written in this Codex binds them unless the Emperor chooses to apply it. They answer to the Emperor alone.</p>
+      <p class="article"><span class="art-no">3.</span>As the last of the Forty Families, the Blood of the Dragon is strongest and purest in House Targaryen and must be maintained. Only House Targaryen has the right to sibling marriage by law, and every religion in the Empire must acknowledge the Doctrine of Exceptionalism in their dogma to be granted freedom of worship.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Imperial Accountability</h4></div>
+      <p class="article"><span class="art-no">4.</span>The Emperor, though above ordinary law, answers to a full assembly of the Imperial Council and Imperial Senate, convened together.</p>
+      <p class="article"><span class="art-no">5.</span>Any member of Council or Senate may call for such an assembly to convene.</p>
+      <p class="article"><span class="art-no">6.</span>To act against the Emperor requires ninety percent of the Council and ninety percent of the Senate voting in agreement.</p>
+      <p class="article"><span class="art-no">7.</span>Should the assembly achieve this threshold, they may impose conditions upon the Emperor &mdash; reforms, restrictions, or changes he must accept.</p>
+      <p class="article"><span class="art-no">8.</span>Should the Emperor refuse the conditions imposed by a valid assembly, the Right of Rebellion activates.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> The Right of Rebellion</h4></div>
+      <p class="article lead"><span class="art-no">9.</span>When the Right of Rebellion activates:</p>
+      <ul class="clauses">
+        <li>Members of the Imperial Family may turn their dragons against the Emperor;</li>
+        <li>Cities may secede from the Empire;</li>
+        <li>Armies may muster against the Emperor.</li>
+      </ul>
+      <p class="article"><span class="art-no">10.</span>The Emperor must prove his right by quelling the rebellion.</p>
+      <p class="article"><span class="art-no">11.</span>If the Emperor successfully quells the rebellion, he is fully restored with no conditions &mdash; he has proven his right.</p>
+      <p class="article"><span class="art-no">12.</span>If the Emperor falls, succession follows normal rules as established in this Codex.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Failure of Imperial Obligation</h4></div>
+      <p class="article"><span class="art-no">13.</span>If the Emperor fails in his duties &mdash; refuses to lead in war, neglects the faith, produces no heirs, or retreats from the Empire &mdash; he must be called to answer by the Imperial Family or by the Council and Senate.</p>
+      <p class="article"><span class="art-no">14.</span>The process follows that of general imperial accountability: conditions may be imposed, and refusal activates the Right of Rebellion.</p>
+    </div>
+
+    <!-- Title II -->
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Second</span>
+        <h3 class="t-name carve">Tiers of Targaryen Status</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> The Three Tiers</h4></div>
+      <p class="article lead"><span class="art-no">15.</span>Those who carry the Blood of the Dragon are divided into three tiers:</p>
+      <div class="table-wrap">
+        <table class="codex">
+          <thead><tr><th>Tier</th><th>Name</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>First</td><td>Imperial Family</td><td>The Emperor, the Queens, and their descendants.</td></tr>
+            <tr><td>Second</td><td>Princely Houses of the Blood</td><td>Grand Princes and close kin, within two generations of the House head.</td></tr>
+            <tr><td>Third</td><td>Aelyx Kostōbor</td><td>Targaryens five or more generations from Imperial or Princely House lines.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> The Imperial Family</h4></div>
+      <p class="article lead"><span class="art-no">16.</span>The Imperial Family consists of:</p>
+      <ul class="clauses"><li>The Emperor;</li><li>The Queens;</li><li>All direct descendants of the Emperor and Queens.</li></ul>
+      <p class="article"><span class="art-no">17.</span>Members of the Imperial Family are above all law and may be judged only by the Emperor.</p>
+      <p class="article"><span class="art-no">18.</span>Membership in the Imperial Family is lost through marriage out of the family. A daughter who marries joins her husband's house.</p>
+      <p class="article"><span class="art-no">19.</span>Sons of the Imperial Family remain in the Imperial Family regardless of whom they wed. Their wives do not become &ldquo;of the doctrine&rdquo; but are protected as members of the Imperial Family.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Princely Houses of the Blood</h4></div>
+      <p class="article"><span class="art-no">20.</span>The Emperor may create Princely Houses of the Blood as cadet branches of the Imperial House, headed by Grand Princes.</p>
+      <p class="article"><span class="art-no">21.</span>Members of Princely Houses within two generations of the House head are above all law and may be judged only by the Emperor.</p>
+      <p class="article"><span class="art-no">22.</span>Princely Houses are entitled to the hereditary right to petition for dragons.</p>
+      <p class="article"><span class="art-no">23.</span>A Princely House is bestowed a Valyrian steel sword and a unique seal as badges of their office when first created.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> The Aelyx Kostōbor</h4></div>
+      <p class="article"><span class="art-no">24.</span>Targaryens who are five or more generations removed from Imperial or Princely House lines become Aelyx Kostōbor &mdash; &ldquo;Distant Fire, Worthy Servants.&rdquo;</p>
+      <p class="article"><span class="art-no">25.</span>The Aelyx Kostōbor bear the surname Targaryen-Aelyx.</p>
+      <p class="article lead"><span class="art-no">26.</span>The Aelyx Kostōbor possess lesser immunity:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Protection</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Trial venue</td><td>High Court only &mdash; never local courts.</td></tr>
+          <tr><td>Prosecution</td><td>Elevated authorization required.</td></tr>
+          <tr><td>Torture &amp; degrading punishment</td><td>Forbidden.</td></tr>
+          <tr><td>Right of appeal</td><td>Directly to the Emperor.</td></tr>
+          <tr><td>Imperial intervention</td><td>The Emperor may take jurisdiction at any time.</td></tr>
+          <tr><td>Crimes against them</td><td>Death for the perpetrator; the family untouched.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="article"><span class="art-no">27.</span>The Aelyx Kostōbor may petition for dragons, but the right is not automatic.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter V &mdash;</span> Targaryen Surnames</h4></div>
+      <p class="article lead"><span class="art-no">28.</span>Surnames within House Targaryen are as follows:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Status</th><th>Surname</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Imperial Family</td><td>Targaryen</td><td>Prince Aemon Targaryen</td></tr>
+          <tr><td>Princely Houses</td><td>Targaryen-[House]</td><td>Lord Vaeron Targaryen-Calanyon</td></tr>
+          <tr><td>Aelyx Kostōbor</td><td>Targaryen-Aelyx</td><td>Ser Aegon Targaryen-Aelyx</td></tr>
+          <tr><td>Imperial Bastards</td><td>Valyros</td><td>Aegor Valyros</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Third</span>
+        <h3 class="t-name carve">Imperial Polygamy</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> The Right to Multiple Wives</h4></div>
+      <p class="article"><span class="art-no">29.</span>The Emperor may take unlimited wives.</p>
+      <p class="article"><span class="art-no">30.</span>The Imperial Heir may take unlimited wives.</p>
+      <p class="article"><span class="art-no">31.</span>Heads of Princely Houses may take multiple wives only by special imperial exemption.</p>
+      <p class="article"><span class="art-no">32.</span>All others are bound by standard marriage law &mdash; that is, monogamy.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Status of Queens</h4></div>
+      <p class="article"><span class="art-no">33.</span>Queens who are of the blood are equal to all other Queens by right.</p>
+      <p class="article"><span class="art-no">34.</span>Queens who are not of the blood may be equal or lesser at the Emperor's discretion.</p>
+      <p class="article"><span class="art-no">35.</span>The current Queens &mdash; Daenerys, Arya, and Wylla &mdash; are equals.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Succession with Multiple Wives</h4></div>
+      <p class="article"><span class="art-no">36.</span>Competence alone determines succession, not the mother's status.</p>
+      <p class="article"><span class="art-no">37.</span>Birth order determines who has first opportunity to attempt the trials.</p>
+      <p class="article"><span class="art-no">38.</span>The firstborn who passes the trials becomes heir, regardless of which wife bore him.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Fourth</span>
+        <h3 class="t-name carve">The Queens</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Legal Status</h4></div>
+      <p class="article"><span class="art-no">39.</span>The Queens are above all law.</p>
+      <p class="article"><span class="art-no">40.</span>The Queens answer only to their husband, the Emperor.</p>
+      <p class="article"><span class="art-no">41.</span>This status applies to all Emperors' wives, present and future.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Authority</h4></div>
+      <p class="article"><span class="art-no">42.</span>The Queens hold civil authority equal to the Emperor's word.</p>
+      <p class="article"><span class="art-no">43.</span>Military matters remain the sole province of the Emperor. Queens may never lead the military in war.</p>
+      <p class="article"><span class="art-no">44.</span>Queens may raise houses in the Emperor's absence and perform ceremonial duties.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Delegation of Family Justice</h4></div>
+      <p class="article"><span class="art-no">45.</span>Queens may judge lesser matters among the Imperial Family in the Emperor's name.</p>
+      <p class="article"><span class="art-no">46.</span>Queens may halt sentences for appeal to the Emperor but cannot pardon directly.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Non-Targaryen Imperial Wives</h4></div>
+      <p class="article"><span class="art-no">47.</span>A wife who is not of the blood does not become &ldquo;of the doctrine.&rdquo;</p>
+      <p class="article"><span class="art-no">48.</span>She remains subject to law, but prosecution requires the Emperor's personal authorization.</p>
+      <p class="article"><span class="art-no">49.</span>She is protected as a member of the Imperial Family &mdash; attacks upon her invoke the full penalties for crimes against the blood.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter V &mdash;</span> Widowed Queens</h4></div>
+      <p class="article"><span class="art-no">50.</span>Upon her husband's death, a Queen remains above all law.</p>
+      <p class="article"><span class="art-no">51.</span>She falls under the judgment of the new Emperor as head of the Imperial Family.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter VI &mdash;</span> A Queen's Infidelity</h4></div>
+      <p class="article"><span class="art-no">52.</span>A Queen who commits infidelity commits treason against the dynasty.</p>
+      <p class="article"><span class="art-no">53.</span>She is judged by the Emperor alone.</p>
+      <p class="article"><span class="art-no">54.</span>Her family of origin shares her fate &mdash; sealed in a room together.</p>
+      <p class="article"><span class="art-no">55.</span>The man involved suffers the Blood Dragon: kept alive by blood magic as his back is cut open, his ribs removed, and his lungs pulled forth.</p>
+      <p class="article"><span class="art-no">56.</span>Any children of uncertain parentage are examined by blood magic to determine true parentage.</p>
+      <p class="article"><span class="art-no">57.</span>If a child is proven to be the Emperor's, they suffer nothing &mdash; full status retained.</p>
+      <p class="article"><span class="art-no">58.</span>If a child is proven not to be the Emperor's, the Emperor may keep them on, or they may be taken into the imperial orphan framework.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Fifth</span>
+        <h3 class="t-name carve">Imperial Bastards</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> The Valyros</h4></div>
+      <p class="article"><span class="art-no">59.</span>Children born to the Emperor outside of marriage bear the surname Valyros.</p>
+      <p class="article"><span class="art-no">60.</span>Imperial bastards are acknowledged &mdash; not hidden or denied &mdash; but without rights until earned.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Path for Sons</h4></div>
+      <p class="article"><span class="art-no">61.</span>A bastard son must enter the legions and climb to the ranks of the Immortals.</p>
+      <p class="article"><span class="art-no">62.</span>The most accomplished may bond a wyvern, but never a dragon.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Path for Daughters</h4></div>
+      <p class="article"><span class="art-no">63.</span>A bastard daughter may be brought under her father's protection at his discretion.</p>
+      <p class="article"><span class="art-no">64.</span>She may claim the rights of an Aelyx Kostōbor.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Full Legitimization</h4></div>
+      <p class="article"><span class="art-no">65.</span>A bastard son who proves beyond exceptional may present himself before the Emperor or an Uēpar Valarion.</p>
+      <p class="article"><span class="art-no">66.</span>He must prove himself: magic to magic, blade to blade, war games in the arena.</p>
+      <p class="article lead"><span class="art-no">67.</span>If deemed worthy:</p>
+      <ul class="clauses"><li>He is brought fully into his father's house;</li><li>He is granted the right to petition for a dragon.</li></ul>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Sixth</span>
+        <h3 class="t-name carve">Dragon Law</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Nature of Dragons</h4></div>
+      <p class="article"><span class="art-no">68.</span>Dragons are not property. They are living beings bound to their rider through sacred bond.</p>
+      <p class="article"><span class="art-no">69.</span>The bond cannot be inherited, bought, sold, or seized.</p>
+      <p class="article"><span class="art-no">70.</span>When a rider dies, the dragon does not pass to heirs.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Dragon Eggs</h4></div>
+      <p class="article"><span class="art-no">71.</span>All dragon eggs are owned by the Emperor for allocation.</p>
+      <p class="article"><span class="art-no">72.</span>Eggs laid by any dragon &mdash; regardless of whose rider &mdash; must be surrendered to the Emperor immediately.</p>
+      <p class="article"><span class="art-no">73.</span>Failure to surrender eggs is treason.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Upon a Rider's Death</h4></div>
+      <p class="article"><span class="art-no">74.</span>When a dragonrider dies, the next of kin must inform the Emperor immediately.</p>
+      <p class="article"><span class="art-no">75.</span>No one may attempt to claim the dragon without express imperial permission.</p>
+      <p class="article"><span class="art-no">76.</span>Violation is treason.</p>
+      <p class="article"><span class="art-no">77.</span>Unbonded dragons fall under imperial oversight via the Dragonpits and Dragonkeepers.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Right to Attempt Bonding</h4></div>
+      <p class="article lead"><span class="art-no">78.</span>The following may attempt to bond a dragon or egg:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Person</th><th>Authorization Required</th></tr></thead>
+        <tbody>
+          <tr><td>The Emperor</td><td>None &mdash; inherent right.</td></tr>
+          <tr><td>The Queens</td><td>None &mdash; direct imperial line.</td></tr>
+          <tr><td>Imperial children</td><td>None &mdash; direct imperial line.</td></tr>
+          <tr><td>Princely Houses of the Blood</td><td>Express imperial permission.</td></tr>
+          <tr><td>Aelyx Kostōbor</td><td>Express imperial permission.</td></tr>
+          <tr><td>Legitimized bastards</td><td>Express imperial permission, upon legitimization.</td></tr>
+          <tr><td>All others</td><td>Forbidden.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter V &mdash;</span> Treason Against the Dragons</h4></div>
+      <p class="article lead"><span class="art-no">79.</span>The following are acts of treason punishable by death:</p>
+      <ul class="clauses">
+        <li>Attempting to claim a dragon or egg without permission;</li>
+        <li>Failing to surrender eggs laid by one's dragon;</li>
+        <li>Failing to report a rider's death;</li>
+        <li>Attempting to claim a deceased rider's dragon without permission.</li>
+      </ul>
+      <p class="article"><span class="art-no">80.</span>Non-subjects who attempt to claim a dragon are summarily executed regardless of station.</p>
+      <p class="article"><span class="art-no">81.</span>Foreign states attempting to claim dragons shall be answered with war.</p>
+      <p class="article"><span class="art-no">82.</span>If an individual with royal blood from outside House Targaryen accidentally claims a dragon, their life may be spared at the Emperor's will if they surrender their name and inheritances to become a member of House Targaryen.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter VI &mdash;</span> Dragonrider Rebellion</h4></div>
+      <p class="article"><span class="art-no">83.</span>If a dragon-riding house flies their dragons against the Imperial Family in rebellion and fails, the entire house is exterminated to the final babe.</p>
+      <p class="article"><span class="art-no">84.</span>This applies only when dragons are actually flown against the Imperial Family &mdash; conspiracy, defiance, or support of rivals without dragon combat is judged by the Emperor, with potential for mercy.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Seventh</span>
+        <h3 class="t-name carve">Imperial Property and Debts</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Two Categories of Property</h4></div>
+      <p class="article lead"><span class="art-no">85.</span>Imperial property is divided into two categories:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Category</th><th>Examples</th><th>Upon the Emperor's Death</th></tr></thead>
+        <tbody>
+          <tr><td>Personal Property</td><td>Ships (such as the <em>Ancalagon</em>), weapons, jewels, private estates.</td><td>Passes to heirs as inheritance.</td></tr>
+          <tr><td>Imperial Assets</td><td>Shipyards, roads, the Great Temple, fighting pits, arsenals, Dragonpits.</td><td>Remains with the office.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Transfer Rules</h4></div>
+      <p class="article"><span class="art-no">86.</span>Personal property may be designated as imperial property at the Emperor's will.</p>
+      <p class="article"><span class="art-no">87.</span>Imperial assets may never become personal property.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Debts</h4></div>
+      <p class="article"><span class="art-no">88.</span>Personal debts of the Emperor are inherited by his heirs along with personal property.</p>
+      <p class="article"><span class="art-no">89.</span>Debts of the imperial treasury bind the successor Emperor.</p>
+      <p class="article"><span class="art-no">90.</span>Repudiation of debts is not permitted. The Imperial Family holds to the highest standard.</p>
+    </div>
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Eighth</span>
+        <h3 class="t-name carve">The Power of Pardon</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Scope</h4></div>
+      <p class="article"><span class="art-no">91.</span>The Emperor's power to pardon is unlimited.</p>
+      <p class="article"><span class="art-no">92.</span>The Emperor may pardon any crime, commute any sentence, release any prisoner.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Special Forms</h4></div>
+      <p class="article"><span class="art-no">93.</span>The Emperor may pardon in advance &mdash; granting immunity for acts done in pursuit of an assigned mission.</p>
+      <p class="article"><span class="art-no">94.</span>The Emperor may pardon posthumously &mdash; restoring honor, returning seized property to heirs, clearing names from records.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Delegation</h4></div>
+      <p class="article"><span class="art-no">95.</span>Queens and the heir apparent may halt sentences for appeal to the Emperor.</p>
+      <p class="article"><span class="art-no">96.</span>They cannot pardon directly.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> The Emperor's Own Judgment</h4></div>
+      <p class="article"><span class="art-no">97.</span>If the Emperor has personally judged and condemned a member of the Imperial Family to death, that judgment binds even him.</p>
+      <p class="article"><span class="art-no">98.</span>The Emperor will swing the sword himself.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Ninth</span>
+        <h3 class="t-name carve">Imperial Obligations</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> The Sacred Bond</h4></div>
+      <p class="article"><span class="art-no">99.</span>The Emperor is the Empire. When it bleeds, he bleeds.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Enumerated Duties</h4></div>
+      <p class="article lead"><span class="art-no">100.</span>The Emperor must:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Obligation</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Defend the realm</td><td>Protect the Empire from external threats.</td></tr>
+          <tr><td>Maintain the faith</td><td>Honor the old gods of Valyria.</td></tr>
+          <tr><td>Produce heirs</td><td>Ensure the succession.</td></tr>
+          <tr><td>Lead in war</td><td>Personally command in wartime.</td></tr>
+          <tr><td>Reside within the Empire</td><td>Maintain residence in imperial territory.</td></tr>
+          <tr><td>Lead major expansion</td><td>Personally command any significant conquest, with only one exception &mdash; surrendering authority in that matter to the Ondos Eglie.</td></tr>
+          <tr><td>Raise major nobility</td><td>Personally elevate Great Houses and major nobles.</td></tr>
+          <tr><td>Appoint legates</td><td>Personally select legion commanders.</td></tr>
+          <tr><td>Train the Praetorian commander</td><td>Personally train whoever leads the Praetorians.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Tenth</span>
+        <h3 class="t-name carve">Incapacity and Regency</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Determination of Incapacity</h4></div>
+      <p class="article lead"><span class="art-no">101.</span>The Emperor is incapacitated if:</p>
+      <ul class="clauses"><li>He cannot rise to speak before the people; or</li><li>He will never again lift his blade.</li></ul>
+      <p class="article"><span class="art-no">102.</span>Either condition triggers regency.</p>
+      <p class="article"><span class="art-no">103.</span>Incapacity is determined by a designated body of physicians and judges, not by political rivals.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Regency</h4></div>
+      <p class="article"><span class="art-no">104.</span>During incapacity, the Queens rule as a triarchy until the heir completes his trials.</p>
+      <p class="article"><span class="art-no">105.</span>If the Queens deadlock, the Imperial Council decides.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Recovery</h4></div>
+      <p class="article"><span class="art-no">106.</span>If the Emperor recovers, he may reclaim full power.</p>
+      <p class="article"><span class="art-no">107.</span>Recovery must be demonstrated publicly &mdash; rise before the people, lift the blade.</p>
+      <p class="article"><span class="art-no">108.</span>If demonstrated, recovery cannot be disputed. Proof is proof.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Eleventh</span>
+        <h3 class="t-name carve">Abdication</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Nature of Abdication</h4></div>
+      <p class="article"><span class="art-no">109.</span>Abdication is voluntary only. An Emperor cannot be forced to abdicate.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Titles of Abdicated Emperors</h4></div>
+      <p class="article"><span class="art-no">110.</span>The Founder, Emperor Daemon, upon abdication bears the title Ondos Eglie &mdash; &ldquo;The Hand That Built.&rdquo;</p>
+      <p class="article"><span class="art-no">111.</span>All future abdicated Emperors bear the title Uēpar Valarion &mdash; &ldquo;The One Before Who Gave Power.&rdquo;</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Status After Abdication</h4></div>
+      <p class="article"><span class="art-no">112.</span>Abdicated Emperors remain above all law, judged only by the current Emperor.</p>
+      <p class="article"><span class="art-no">113.</span>Abdicated Emperors typically hold an advisory position.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Reclaiming the Throne</h4></div>
+      <p class="article"><span class="art-no">114.</span>The Ondos Eglie, the Founder, may reclaim the throne at any point &mdash; a unique privilege.</p>
+      <p class="article"><span class="art-no">115.</span>Future Uēpar Valarions may reclaim the throne only if the current Emperor dies or is incapacitated.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter V &mdash;</span> Powers of Abdicated Emperors</h4></div>
+      <p class="article lead"><span class="art-no">116.</span>The Ondos Eglie retains:</p>
+      <ul class="clauses"><li>A permanent seat on the Imperial Council, with voting power;</li><li>Command of the military arm of the Empire;</li><li>All emergency powers.</li></ul>
+      <p class="article lead"><span class="art-no">117.</span>Future Uēpar Valarions retain:</p>
+      <ul class="clauses"><li>Emergency powers, as any Imperial Family member who passed the trials;</li><li>Authority to override commanders in emergency;</li><li>Authority to assume command of any military unit in emergency;</li><li>No permanent Council seat;</li><li>No permanent military command.</li></ul>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Twelfth</span>
+        <h3 class="t-name carve">The Founder's Unique Status</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Permanent Council Seat</h4></div>
+      <p class="article"><span class="art-no">118.</span>The Founder retains a permanent seat on the Imperial Council regardless of whether he holds the throne.</p>
+      <p class="article"><span class="art-no">119.</span>This seat carries full voting power &mdash; one vote, equal to other Council members.</p>
+      <p class="article"><span class="art-no">120.</span>The Founder's voice is advisory on all matters.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Military Command</h4></div>
+      <p class="article"><span class="art-no">121.</span>The Founder remains head of the military arm of the Empire.</p>
+      <p class="article"><span class="art-no">122.</span>This command does not expire upon abdication.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Judgment of Bastards</h4></div>
+      <p class="article"><span class="art-no">123.</span>The Founder may conduct the legitimization trials for imperial bastards, as may any Uēpar Valarion.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Thirteenth</span>
+        <h3 class="t-name carve">Crimes Between Targaryens</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Resolution of Disputes</h4></div>
+      <p class="article lead"><span class="art-no">124.</span>When a Targaryen commits what would be a crime against another Targaryen, two paths of resolution exist:</p>
+      <ul class="clauses"><li>Satisfaction by duel;</li><li>Imperial judgment.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Duels Between Targaryens</h4></div>
+      <p class="article"><span class="art-no">125.</span>Any who carry the blood may demand satisfaction through duel.</p>
+      <p class="article"><span class="art-no">126.</span>The challenged party may not refuse &mdash; this is the Imperial Family; stand and crush all challengers.</p>
+      <p class="article lead"><span class="art-no">127.</span>The challenged party chooses the means:</p>
+      <ul class="clauses"><li>Blade to blade;</li><li>Magic to magic;</li><li>Dragon to dragon;</li><li>Any combination, including all three.</li></ul>
+      <p class="article"><span class="art-no">128.</span>Death in such a duel fully settles the matter. No blood feud, no further claims, no consequences for the survivor.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Cross-Tier Challenges</h4></div>
+      <p class="article"><span class="art-no">129.</span>Challenges across tiers are permitted. An Aelyx Kostōbor may challenge a member of the Imperial Family, and the reverse.</p>
+      <p class="article"><span class="art-no">130.</span>If you carry the blood, you may issue challenge.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head">
+        <span class="t-label">Title the Fourteenth</span>
+        <h3 class="t-name carve">Crimes Against the Blood of the Dragon</h3>
+      </div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Tier One: Eight Generations Destroyed</h4></div>
+      <p class="article lead"><span class="art-no">131.</span>The following crimes against those who carry the blood result in the destruction of eight generations of the perpetrator's line:</p>
+      <ul class="clauses">
+        <li>Murder of an Imperial Family member;</li>
+        <li>Attempted murder of an Imperial Family member;</li>
+        <li>Rape of anyone carrying the blood of the dragon;</li>
+        <li>Assault upon a Queen, in any degree;</li>
+        <li>Theft of a dragon egg;</li>
+        <li>Theft of Valyrian steel;</li>
+        <li>Theft of magic knowledge;</li>
+        <li>Theft of a glass candle.</li>
+      </ul>
+      <p class="article"><span class="art-no">132.</span>Conspiracy to commit any of these crimes carries the same punishment as the completed act &mdash; unless the perpetrator's family turned them in, in which case the family is spared.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Special Punishment: The Blood Dragon</h4></div>
+      <p class="article"><span class="art-no">133.</span>A man who beds an Emperor's Queen suffers the Blood Dragon.</p>
+      <p class="article"><span class="art-no">134.</span>He is kept alive by blood magic as his back is cut open, his ribs removed, and his lungs pulled forth.</p>
+      <p class="article"><span class="art-no">135.</span>He shall hang thus, alive and screaming, as a warning that echoes through eternity.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Tier Two: Death Plus Immediate Family</h4></div>
+      <p class="article lead"><span class="art-no">136.</span>The following crimes result in death for the perpetrator and their immediate family &mdash; spouse, children, parents, siblings:</p>
+      <ul class="clauses"><li>Non-lethal assault upon an underage Prince;</li><li>Non-lethal assault upon a Princess.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Tier Three: Death and Mutilation</h4></div>
+      <p class="article lead"><span class="art-no">137.</span>Theft from the Imperial Family of standard property &mdash; jewels, gold, possessions &mdash; results in:</p>
+      <ul class="clauses"><li>Hands removed;</li><li>Death.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter V &mdash;</span> Tier Four: Personal Remedy</h4></div>
+      <p class="article"><span class="art-no">138.</span>Non-lethal assault upon a Prince of age (sixteen and above): the Prince may defend his honor in a duel.</p>
+      <p class="article"><span class="art-no">139.</span>If the Prince loses the duel, the matter is settled &mdash; that Prince was not worthy of the blood.</p>
+      <p class="article"><span class="art-no">140.</span>Insult or defamation of the Imperial Family: the aggrieved may challenge the offender to a duel. Otherwise, speak freely.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-2">
+    <div class="book-capital">
+      <p class="book-no">The Second Pillar</p>
+      <h3 class="book-title carve">Constitutional Law</h3>
+      <p class="book-gloss">The Foundation of Imperial Governance</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Source of Law</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Imperial Authority</h4></div>
+      <p class="article"><span class="art-no">141.</span>The Emperor's word is law. What the Emperor speaks becomes binding precedent upon all courts, officials, and subjects of the realm.</p>
+      <p class="article"><span class="art-no">142.</span>Once established, imperial precedent binds all judges and administrators. Past words of the Emperor govern future judgments.</p>
+      <p class="article"><span class="art-no">143.</span>The Emperor may personally hear any case of vital imperial importance, particularly matters involving the Great Houses or major strategic assets. The Emperor's judgment in such cases is final and becomes precedent.</p>
+      <p class="article"><span class="art-no">144.</span>The Emperor may appoint a champion from among the Dragonguard to fight in his stead when justice requires trial by combat.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Alteration of Law</h4></div>
+      <p class="article lead"><span class="art-no">145.</span>Laws established by the Emperor may only be changed by a successor Emperor upon achieving:</p>
+      <ul class="clauses"><li>Ninety percent approval of the Imperial Council;</li><li>Seventy percent approval of the Imperial Senate.</li></ul>
+      <p class="article"><span class="art-no">146.</span>The Founder retains a permanent seat on the Imperial Council, regardless of whether he holds the throne.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">The Imperial Family</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Composition and Authority</h4></div>
+      <p class="article lead"><span class="art-no">147.</span>The Imperial Family consists of:</p>
+      <ul class="clauses"><li>The Emperor;</li><li>Queen Daenerys;</li><li>Queen Arya;</li><li>Queen Wylla;</li><li>All children of the Emperor who have passed their trials;</li><li>Such others as the Emperor may designate.</li></ul>
+      <p class="article lead"><span class="art-no">148.</span>Imperial Authority is distributed as follows:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Ruler</th><th>Civil Authority</th><th>Military Authority</th></tr></thead>
+        <tbody>
+          <tr><td>The Emperor</td><td>Full</td><td>Full</td></tr>
+          <tr><td>Queen Daenerys</td><td>Equal to the Emperor</td><td>None</td></tr>
+          <tr><td>Queen Arya</td><td>Equal to the Emperor</td><td>None</td></tr>
+          <tr><td>Queen Wylla</td><td>Equal to the Emperor</td><td>None</td></tr>
+        </tbody>
+      </table></div>
+      <p class="article"><span class="art-no">149.</span>The Queens may issue commands carrying the weight of imperial decree in all civil matters. Military matters remain the sole province of the Emperor.</p>
+      <p class="article"><span class="art-no">150.</span>Queen Wylla additionally holds a seat on the Imperial Council as Head of Naval Infrastructure.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Succession</h4></div>
+      <p class="article lead"><span class="art-no">151.</span>The throne of New Valyria requires a dragon rider. The succession order is:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Priority</th><th>Heir</th><th>Method</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Dragon-riding sons</td><td>Birth order; must complete the trials.</td></tr>
+          <tr><td>2</td><td>Morghaz as regent-consort</td><td>Through marriage to a dragon-riding daughter.</td></tr>
+          <tr><td>3</td><td>Morghaz's son (imperial grandson)</td><td>Completes the trials, becomes true Emperor.</td></tr>
+          <tr><td>4</td><td>Dragon-riding daughters (direct rule)</td><td>Duel to first blood, if multiple.</td></tr>
+          <tr><td>5</td><td>Non-dragon-riding sons</td><td>Birth order; must complete the trials.</td></tr>
+          <tr><td>6</td><td>To the strongest</td><td>If all bloodlines fail.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="article"><span class="art-no">152.</span>Among dragon-riding daughters with no Morghaz available, succession is determined by duel to first blood.</p>
+      <p class="article"><span class="art-no">153.</span>Brother-sister marriage is permitted within the Imperial Family to preserve the dragon-riding bloodline.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Trials of Succession</h4></div>
+      <p class="article lead"><span class="art-no">154.</span>Before assuming the throne, an heir must complete the following trials:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Stage</th><th>Requirement</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Legion training.</td></tr>
+          <tr><td>2</td><td>Service in the Praetorians under the appointed commander.</td></tr>
+          <tr><td>3</td><td>Apprenticeship under the Admiral of the Navy.</td></tr>
+          <tr><td>4</td><td>Lead a successful imperial expansion.</td></tr>
+          <tr><td>5</td><td>Receive the obeisance of the Sixty.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="article"><span class="art-no">155.</span>Should the Emperor fall before the heir completes the trials, the Queens rule as a triarchy until the heir is proven.</p>
+      <p class="article"><span class="art-no">156.</span>Should the Queens deadlock during regency, the Imperial Council decides the matter.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> The Sixty</h4></div>
+      <p class="article"><span class="art-no">157.</span>The Sixty are the Emperor's personal guard &mdash; the Unsullied who survived Valyria, now wyvern riders. They speak with the Emperor's voice.</p>
+      <p class="article"><span class="art-no">158.</span>Any of the Sixty may land at any imperial city and assume emergency command.</p>
+      <p class="article"><span class="art-no">159.</span>If the Emperor is disabled, any of the Sixty may declare emergency for the entire Empire.</p>
+      <p class="article"><span class="art-no">160.</span>The Sixty answer only to the Emperor directly, or to all three Queens acting unanimously.</p>
+      <p class="article"><span class="art-no">161.</span>The affairs of the Sixty are internal matters of the imperial household, not subject to codification.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">The Imperial Council</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Composition</h4></div>
+      <p class="article lead"><span class="art-no">162.</span>The Imperial Council consists of twenty seats that sit upon The Carved Table. The permanent seats are these:</p>
+      <ul class="clauses">
+        <li>The Emperor;</li><li>The Founder (permanent);</li><li>Head of the Immortals;</li><li>Head of the Legions;</li><li>Head of the Dragonguard;</li><li>Fleet Admiral;</li><li>Quartermaster General;</li><li>Chief Medical Officer;</li><li>Head of Naval Trade;</li><li>Treasury;</li><li>Justice, the Imperial Master of the Court;</li><li>Education;</li><li>Public Works;</li><li>Intelligence;</li><li>Head of Naval Infrastructure;</li><li>The People's Voice;</li><li>The Senate Voice.</li>
+      </ul>
+      <p class="article">The remaining seats, eighteen to twenty in number, are held by the Barons of the most major cities &mdash; determined by imperial assessment of their contribution to imperial strength, and confirmed by the Senate.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Powers and Procedures</h4></div>
+      <p class="article"><span class="art-no">163.</span>The Council advises the Emperor on all matters of state.</p>
+      <p class="article lead"><span class="art-no">164.</span>Ninety percent of the Council must approve:</p>
+      <ul class="clauses"><li>Changes to laws established by the Founder;</li><li>The addition of new Council seats.</li></ul>
+      <p class="article"><span class="art-no">165.</span>Disputes between ministers come first to the Emperor. If the Emperor cannot decide, the full Council hears the matter.</p>
+      <p class="article lead"><span class="art-no">166.</span>Determination of which cities hold baron seats requires:</p>
+      <ul class="clauses"><li>Imperial assessment of which city contributes most to imperial strength;</li><li>The Emperor must argue his case before the Senate;</li><li>Senate confirmation.</li></ul>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fourth</span><h3 class="t-name carve">The Imperial Senate</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Composition</h4></div>
+      <p class="article lead"><span class="art-no">167.</span>The Imperial Senate consists of six hundred seats:</p>
+      <ul class="clauses"><li>Three hundred seats held by heads of noble houses;</li><li>Three hundred seats held by elected representatives.</li></ul>
+      <p class="article lead"><span class="art-no">168.</span>Noble seats are distributed among:</p>
+      <ul class="clauses"><li>Forty Great Houses, with Council eligibility;</li><li>Two hundred sixty Major Houses;</li><li>Minor nobility may not sit in Senate until elevated.</li></ul>
+      <p class="article"><span class="art-no">169.</span>Elected seats are distributed by population. Larger cities elect more senators.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Qualifications</h4></div>
+      <p class="article"><span class="art-no">170.</span>To vote in senatorial elections, a subject must own land.</p>
+      <p class="article"><span class="art-no">171.</span>To hold a Senate seat, whether noble or elected, a person must have completed military service or significant civil service. Career politicians who have never served are forbidden.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Terms and Removal</h4></div>
+      <p class="article"><span class="art-no">172.</span>Senators serve until removed. There are no fixed terms.</p>
+      <p class="article"><span class="art-no">173.</span>Elected senators may be cast out by majority vote of the landholders who elected them. Such votes are called every six months.</p>
+      <p class="article"><span class="art-no">174.</span>A senator removed by popular vote returns to private life with honor intact.</p>
+      <p class="article"><span class="art-no">175.</span>The secret police report moral failings or treason of senators to the Emperor. A senator removed by imperial intervention must serve in another capacity to regain honor, or die.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fifth</span><h3 class="t-name carve">Hierarchy of Persons</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Status Categories</h4></div>
+      <p class="article lead"><span class="art-no">176.</span>All persons in the Empire fall into the following hierarchy:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Rank</th><th>Category</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>I</td><td>Imperial Family</td><td>Sacred blood of the Emperor.</td></tr>
+          <tr><td>II</td><td>Princely Houses of the Blood</td><td>Cadet branches of House Targaryen.</td></tr>
+          <tr><td>III</td><td>Aelyx Kostōbor</td><td>Distant Targaryen blood.</td></tr>
+          <tr><td>IV</td><td>Great Nobility</td><td>The Forty Great Houses.</td></tr>
+          <tr><td>V</td><td>Major Nobility</td><td>Two hundred sixty Major Houses.</td></tr>
+          <tr><td>VI</td><td>Minor Nobility</td><td>Unlimited; cannot sit in Senate.</td></tr>
+          <tr><td>VII</td><td>Honored Citizens</td><td>Veterans and civil servants who have served.</td></tr>
+          <tr><td>VIII</td><td>Freemen</td><td>Free subjects who have not served.</td></tr>
+          <tr><td>IX</td><td>Imperial Serfs</td><td>Those serving their five or eight years.</td></tr>
+          <tr><td>X</td><td>Penal Class</td><td>Criminals and defeated enemies in labor service.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Rights by Status</h4></div>
+      <p class="article"><span class="art-no">177.</span><em>Voting rights.</em> Only landowners may vote in senatorial elections.</p>
+      <p class="article"><span class="art-no">178.</span><em>Office-holding.</em> Only those who have completed military or civil service may hold office.</p>
+      <p class="article"><span class="art-no">179.</span><em>Land ownership.</em> All free subjects may own land. Serfs may not own land until their term ends. Foreigners may only lease land.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-3">
+    <div class="book-capital">
+      <p class="book-no">The Third Pillar</p>
+      <h3 class="book-title carve">Criminal Law</h3>
+      <p class="book-gloss">Justice and Punishment</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">General Principles</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Status and Punishment</h4></div>
+      <p class="article"><span class="art-no">180.</span>Higher status grants lighter punishment for lesser offenses only.</p>
+      <p class="article"><span class="art-no">181.</span>For serious and capital offenses, status provides diminished or no protection. Higher status may make certain crimes worse &mdash; a noble who murders when he could have dueled deserves greater condemnation.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Categories of Offense</h4></div>
+      <p class="article lead"><span class="art-no">182.</span>Offenses are categorized as:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Category</th><th>Status Effect</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Lesser</td><td>Higher status, lighter punishment.</td><td>Minor theft, minor assault, fraud.</td></tr>
+          <tr><td>Serious</td><td>Some consideration for status.</td><td>Major theft, severe assault.</td></tr>
+          <tr><td>Capital</td><td>No protection whatsoever.</td><td>Murder, treason, rape.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Crimes of Violence</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Murder</h4></div>
+      <p class="article"><span class="art-no">183.</span>Murder is the unlawful killing of another person outside sanctioned circumstances.</p>
+      <p class="article lead"><span class="art-no">184.</span>Punishment for murder is determined by the victim's status:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Victim Status</th><th>Punishment</th></tr></thead>
+        <tbody>
+          <tr><td>Penal Class</td><td>Fine.</td></tr>
+          <tr><td>Freedman</td><td>Penal Legions.</td></tr>
+          <tr><td>Imperial Serf</td><td>Penal Legions.</td></tr>
+          <tr><td>Minor Noble</td><td>Death.</td></tr>
+          <tr><td>Major Noble</td><td>Death.</td></tr>
+          <tr><td>Great Noble</td><td>Death.</td></tr>
+          <tr><td>Combat Veteran</td><td>Death.</td></tr>
+          <tr><td>Aelyx Kostōbor</td><td>Death &mdash; perpetrator only.</td></tr>
+          <tr><td>Princely House</td><td>Eight generations.</td></tr>
+          <tr><td>Imperial Family</td><td>Eight generations.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="article"><span class="art-no">185.</span>The killer's status does not reduce these punishments. If the killer is of higher status, this is worse &mdash; they could have issued honorable challenge.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Lawful Killing</h4></div>
+      <p class="article lead"><span class="art-no">186.</span>The following killings are lawful and carry no penalty:</p>
+      <ul class="clauses">
+        <li>Sanctioned dueling, with witness and proper venue;</li>
+        <li>Defense of self when threatened with violence;</li>
+        <li>Defense of home against intruders;</li>
+        <li>Defense of family against attack;</li>
+        <li>Defense of others against attack;</li>
+        <li>Killing in war under lawful orders.</li>
+      </ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Dueling</h4></div>
+      <p class="article lead"><span class="art-no">187.</span>Dueling is legal under the following conditions:</p>
+      <ul class="clauses"><li>Both parties must consent to combat;</li><li>A witness must be informed that both wish to fight;</li><li>The duel occurs in a sanctioned area.</li></ul>
+      <p class="article"><span class="art-no">188.</span>Death in a sanctioned duel carries no legal consequence.</p>
+      <p class="article"><span class="art-no">189.</span>Duels may be limited by prior declaration &mdash; to first blood, to yield, to incapacitation. Violation of declared limits is criminal assault.</p>
+      <p class="article"><span class="art-no">190.</span>Parties of any status may duel. Refusal of an honor challenge brings cultural mockery, not legal penalty.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Rape</h4></div>
+      <p class="article lead"><span class="art-no">191.</span>Rape is a capital offense with the following structure:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Victim Status</th><th>Consequence for the Rapist</th></tr></thead>
+        <tbody>
+          <tr><td>Penal Class</td><td>No crime recognized.</td></tr>
+          <tr><td>Imperial Serf</td><td>Meet the imperial champion in the arena, to the death.</td></tr>
+          <tr><td>Freeman or Noble</td><td>One hundred lashes; or the family may claim grievance for arena combat.</td></tr>
+          <tr><td>Aelyx Kostōbor</td><td>Eight generations destroyed.</td></tr>
+          <tr><td>Princely House</td><td>Eight generations destroyed.</td></tr>
+          <tr><td>Imperial Family</td><td>Eight generations destroyed.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="article"><span class="art-no">192.</span>If a victim has no family to claim grievance and wishes the arena rather than the lash, the Empire will champion them.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter V &mdash;</span> Assault</h4></div>
+      <p class="article"><span class="art-no">193.</span>Assault outside sanctioned dueling is punished according to severity, with status considerations for lesser offenses.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">Crimes Against Property</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Theft: General Principles</h4></div>
+      <p class="article"><span class="art-no">194.</span>For all theft, regardless of status, the first recourse is compensation: pay twice the stolen value to the victim, plus thirty percent to the imperial treasury.</p>
+      <p class="article"><span class="art-no">195.</span>If compensation is paid, the matter is settled.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Theft: Failure to Pay</h4></div>
+      <p class="article lead"><span class="art-no">196.</span>When a thief cannot pay compensation:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Circumstance</th><th>Punishment</th></tr></thead>
+        <tbody>
+          <tr><td>Desperate need (starving, orphaned, destitute)</td><td>Rehabilitation and imperial integration.</td></tr>
+          <tr><td>Comfortable person, cannot pay</td><td>Loss of hand.</td></tr>
+          <tr><td>Comfortable person, refuses to pay</td><td>Loss of hand.</td></tr>
+          <tr><td>Noble family cannot pay</td><td>Investigation of family circumstances, then penal legion.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Theft: Repeat Offenders</h4></div>
+      <p class="article"><span class="art-no">197.</span>A person rehabilitated for desperate theft who steals again is sentenced to the penal legions.</p>
+      <p class="article"><span class="art-no">198.</span>A comfortable person who repeatedly pays compensation but continues stealing faces judicial discretion: penal legion, hand, or death, depending on the pattern.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fourth</span><h3 class="t-name carve">False Accusations</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> The Mirror Principle</h4></div>
+      <p class="article"><span class="art-no">199.</span>A person who makes a false accusation of crime receives the same punishment the accused would have faced if guilty.</p>
+      <p class="article"><span class="art-no">200.</span>This applies to all crime allegations.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Accusation Outcomes</h4></div>
+      <p class="article lead"><span class="art-no">201.</span>When an accusation is made:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Finding</th><th>Consequence</th></tr></thead>
+        <tbody>
+          <tr><td>Proven Guilty</td><td>The accused is punished.</td></tr>
+          <tr><td>Proven False</td><td>The accuser receives the mirror punishment.</td></tr>
+          <tr><td>Unproven &mdash; Arena</td><td>Trial by combat resolves the matter.</td></tr>
+          <tr><td>Unproven &mdash; Dismissed</td><td>No legal consequence to either party.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fifth</span><h3 class="t-name carve">Treason and Crimes Against the State</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Definition of Treason</h4></div>
+      <p class="article lead"><span class="art-no">202.</span>Treason is defined as supporting the Empire's enemies. This includes:</p>
+      <ul class="clauses"><li>Active collaboration with hostile powers;</li><li>Actions that materially aid those at war with the Empire.</li></ul>
+      <p class="article lead"><span class="art-no">203.</span>The following are <em>not</em> treason:</p>
+      <ul class="clauses"><li>Speaking against the Emperor;</li><li>Personal assassination attempts against the Emperor;</li><li>Criticism of policy;</li><li>Voicing dissent.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Punishment for Treason</h4></div>
+      <p class="article"><span class="art-no">204.</span>Treason is punished by sealing the traitor's entire family &mdash; spouse, children, parents, siblings &mdash; in a single room together.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Attacks on the Imperial Family</h4></div>
+      <p class="article"><span class="art-no">205.</span>Attacks upon the Queens, the Emperor's blood, or designated members of the Imperial Family result in the erasure of eight generations of the attacker's bloodline.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Personal Attacks on the Emperor</h4></div>
+      <p class="article lead"><span class="art-no">206.</span>A person who attempts to kill the Emperor personally &mdash; not treason against the Empire &mdash; faces:</p>
+      <ul class="clauses"><li>Likely death in the attempt, for the Emperor is a warrior with the Dragonguard;</li><li>If they survive: questioning and punishment at the Emperor's discretion;</li><li>Possible recruitment, if the cause was just and the attacker shows valuable qualities.</li></ul>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Sixth</span><h3 class="t-name carve">Contempt and Corruption</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Corruption of Education</h4></div>
+      <p class="article"><span class="art-no">207.</span>Corrupting the education selection process &mdash; accepting bribes to pass unworthy candidates or reject worthy ones &mdash; is punished by scaphism, the boats.</p>
+      <p class="article"><span class="art-no">208.</span>Fellow examiners must seal the condemned into the boats.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Treasury Theft</h4></div>
+      <p class="article"><span class="art-no">209.</span>Egregious theft from the imperial treasury is punished by death by a thousand cuts.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Judicial Corruption</h4></div>
+      <p class="article"><span class="art-no">210.</span>A claim of judicial corruption triggers full imperial investigation.</p>
+      <p class="article"><span class="art-no">211.</span>If corruption is found, the judge faces appropriate consequences.</p>
+      <p class="article"><span class="art-no">212.</span>If the claim is proven false, the accuser dies.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Seventh</span><h3 class="t-name carve">Punishment Reference</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Summary of Punishments</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Crime</th><th>Punishment</th></tr></thead>
+        <tbody>
+          <tr><td>Minor offenses (lesser)</td><td>Fines, status-adjusted.</td></tr>
+          <tr><td>Theft (compensation available)</td><td>Twice value to victim, plus 30% to the Empire.</td></tr>
+          <tr><td>Theft (cannot pay, desperate)</td><td>Rehabilitation.</td></tr>
+          <tr><td>Theft (cannot pay, comfortable)</td><td>Loss of hand.</td></tr>
+          <tr><td>Murder (by victim status)</td><td>Fine, to death, to eight generations (see Article 184).</td></tr>
+          <tr><td>Rape of a serf</td><td>Imperial champion, arena.</td></tr>
+          <tr><td>Rape of a freeman or noble</td><td>One hundred lashes, or arena.</td></tr>
+          <tr><td>Rape of the blood</td><td>Eight generations destroyed.</td></tr>
+          <tr><td>False accusation</td><td>Mirror punishment.</td></tr>
+          <tr><td>Egregious treasury theft</td><td>Death by a thousand cuts.</td></tr>
+          <tr><td>Education corruption</td><td>Scaphism (the boats).</td></tr>
+          <tr><td>Treason</td><td>Family sealed in a room.</td></tr>
+          <tr><td>Attack on the Imperial Family</td><td>Eight generations erased.</td></tr>
+          <tr><td>Unlicensed gambling (organizer)</td><td>Death.</td></tr>
+          <tr><td>Contempt (frivolous appeal)</td><td>Five lashes.</td></tr>
+          <tr><td>False testimony</td><td>Four lashes.</td></tr>
+          <tr><td>Refusing compelled testimony</td><td>Four lashes.</td></tr>
+          <tr><td>Quarantine violation</td><td>Death; the ship burned.</td></tr>
+          <tr><td>Bedding an Emperor's Queen</td><td>The Blood Dragon.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-4">
+    <div class="book-capital">
+      <p class="book-no">The Fourth Pillar</p>
+      <h3 class="book-title carve">Property and Inheritance Law</h3>
+      <p class="book-gloss">The Ordering of Wealth Across Generations</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Land Ownership</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Fundamental Principles</h4></div>
+      <p class="article"><span class="art-no">213.</span>All land belongs first to the Empire. Subjects hold use-rights that may be bought, sold, and inherited.</p>
+      <p class="article"><span class="art-no">214.</span>Military service grants land. Land may also be purchased.</p>
+      <p class="article"><span class="art-no">215.</span>A tax of one percent of land value is due to the Empire every ten years.</p>
+      <p class="article"><span class="art-no">216.</span>If an owner dies with no designated heir or remaining family, the land escheats to imperial holding.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Ownership by Status</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Status</th><th>Land Ownership</th><th>Property Ownership</th></tr></thead>
+        <tbody>
+          <tr><td>Imperial Family</td><td>Yes, unlimited</td><td>Yes</td></tr>
+          <tr><td>Princely Houses</td><td>Yes, unlimited</td><td>Yes</td></tr>
+          <tr><td>Aelyx Kostōbor</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Nobility</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Veterans &amp; Honored Citizens</td><td>Yes (grant or purchase)</td><td>Yes</td></tr>
+          <tr><td>Freemen (served)</td><td>Yes (purchase)</td><td>Yes</td></tr>
+          <tr><td>Freemen (not served)</td><td>Yes (purchase)</td><td>Yes</td></tr>
+          <tr><td>Serfs</td><td>No</td><td>No, until term ends</td></tr>
+          <tr><td>Penal Class</td><td>No</td><td>No</td></tr>
+          <tr><td>Foreigners</td><td>Lease only</td><td>Personal goods only</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Foreign Lease Tax</h4></div>
+      <p class="article"><span class="art-no">217.</span>Foreigners may lease land at a tax rate of twenty percent of land value annually.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Inheritance</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Order of Succession</h4></div>
+      <p class="article lead"><span class="art-no">218.</span>Property passes according to the following order:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Priority</th><th>Heir</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Eldest legitimate son.</td></tr>
+          <tr><td>2</td><td>Other legitimate sons, by age.</td></tr>
+          <tr><td>3</td><td>Adopted sons, if adopted before natural sons were born.</td></tr>
+          <tr><td>4</td><td>Legitimized bastard sons, by date of legitimization.</td></tr>
+          <tr><td>5</td><td>Adopted sons, if adopted after natural sons &mdash; requires proving superior competence.</td></tr>
+          <tr><td>6</td><td>Eldest daughter, if proven competent.</td></tr>
+          <tr><td>7</td><td>Other daughters, by age, if proven competent.</td></tr>
+          <tr><td>8</td><td>Male relatives &mdash; brothers, nephews, cousins.</td></tr>
+          <tr><td>9</td><td>Female relatives, if proven competent.</td></tr>
+          <tr><td>10</td><td>Escheat to the Empire.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Disinheritance</h4></div>
+      <p class="article"><span class="art-no">219.</span>A landholder may only disinherit a child by proving to the Empire that the child is so incompetent they cannot hold the property.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Adoption</h4></div>
+      <p class="article"><span class="art-no">220.</span>Adoption is permitted. Adopted children may inherit.</p>
+      <p class="article"><span class="art-no">221.</span>An adopted son takes precedence over natural sons only if adopted before any natural son is born.</p>
+      <p class="article"><span class="art-no">222.</span>An adopted son may be named heir over a later-born natural son only by proving the adopted son the more competent.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Legitimization</h4></div>
+      <p class="article"><span class="art-no">223.</span>A man may legitimize his bastard children by filing with the imperial courts.</p>
+      <p class="article"><span class="art-no">224.</span>Legitimized bastards take precedence above daughters but below adopted sons.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter V &mdash;</span> Female Competence</h4></div>
+      <p class="article lead"><span class="art-no">225.</span>For a daughter to inherit, she must prove competence through:</p>
+      <ul class="clauses"><li>Civil service; or</li><li>Military service, as medic or support role, not frontline; or</li><li>Judgment by a council of judges.</li></ul>
+      <p class="article"><span class="art-no">226.</span>For Great House inheritance, female competence is determined by the Emperor personally.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter VI &mdash;</span> Widow's Rights</h4></div>
+      <p class="article"><span class="art-no">227.</span>A widow cannot be cast out of the family home.</p>
+      <p class="article"><span class="art-no">228.</span>The heir must provide for the widow.</p>
+      <p class="article"><span class="art-no">229.</span>Exception: a widow proven actively harmful, by case-by-case determination, may be removed.</p>
+      <p class="article"><span class="art-no">230.</span>If the widow remarries, responsibility for her care transfers to her new husband.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-5">
+    <div class="book-capital">
+      <p class="book-no">The Fifth Pillar</p>
+      <h3 class="book-title carve">Family Law</h3>
+      <p class="book-gloss">Marriage, Divorce, and Household</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Marriage</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Requirements</h4></div>
+      <p class="article"><span class="art-no">231.</span>A marriage is legally valid only when registered with the imperial courts.</p>
+      <p class="article"><span class="art-no">232.</span>The ceremony itself &mdash; religious rites, traditions, customs &mdash; is a private matter with no legal significance.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Age of Marriage</h4></div>
+      <p class="article"><span class="art-no">233.</span>A person may marry at age thirteen.</p>
+      <p class="article"><span class="art-no">234.</span>A married person under sixteen remains a legal minor under the guardianship of their spouse.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Cross-Status Marriage</h4></div>
+      <p class="article"><span class="art-no">235.</span>Marriage across status boundaries is legally permitted.</p>
+      <p class="article"><span class="art-no">236.</span>When a woman marries, she assumes her husband's status. Her children carry his status.</p>
+      <p class="article"><span class="art-no">237.</span>When a noblewoman marries down, her family may choose to elevate the husband into their house, or allow her to descend to his status.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Divorce</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Grounds</h4></div>
+      <p class="article lead"><span class="art-no">238.</span>Divorce is permitted only for:</p>
+      <ul class="clauses"><li>Proven infidelity;</li><li>Proven severe abuse of spouse;</li><li>Proven severe abuse of child.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Consequences: One Party Guilty</h4></div>
+      <p class="article lead"><span class="art-no">239.</span>When one party is guilty and the other innocent:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Element</th><th>Innocent Party</th><th>Guilty Party</th></tr></thead>
+        <tbody>
+          <tr><td>Property</td><td>Receives everything</td><td>Receives nothing</td></tr>
+          <tr><td>Children</td><td>Full custody</td><td>Severed entirely</td></tr>
+          <tr><td>Remarriage</td><td>Permitted</td><td>Forbidden</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Consequences: Both Parties Guilty</h4></div>
+      <p class="article lead"><span class="art-no">240.</span>When both parties are guilty:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Element</th><th>Resolution</th></tr></thead>
+        <tbody>
+          <tr><td>Property</td><td>A clean split, half and half.</td></tr>
+          <tr><td>Children</td><td>To extended family; if none, imperial wardship.</td></tr>
+          <tr><td>Remarriage</td><td>Neither may remarry.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">Age and Legal Capacity</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Age Thresholds</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Age</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Under 13</td><td>Child &mdash; cannot marry; limited criminal responsibility.</td></tr>
+          <tr><td>13&ndash;15</td><td>May marry; remains a minor under guardianship.</td></tr>
+          <tr><td>16+</td><td>Full adult &mdash; may own property, sign contracts, vote if landed, serve in the military, hold office; full criminal accountability.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Juvenile Crime</h4></div>
+      <p class="article"><span class="art-no">241.</span>Persons under sixteen who commit serious crimes are evaluated case by case.</p>
+      <p class="article"><span class="art-no">242.</span>Serious juvenile offenders are held in imperial custody until age sixteen.</p>
+      <p class="article"><span class="art-no">243.</span>At sixteen, such offenders enter mandatory legion service.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-6">
+    <div class="book-capital">
+      <p class="book-no">The Sixth Pillar</p>
+      <h3 class="book-title carve">Commercial Law</h3>
+      <p class="book-gloss">Trade, Contract, and Debt</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Contracts</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Formality Requirements</h4></div>
+      <p class="article lead"><span class="art-no">244.</span>Contract formality scales with value:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Value Range</th><th>Required Formality</th></tr></thead>
+        <tbody>
+          <tr><td>Under 100 honors</td><td>Two or more witnesses.</td></tr>
+          <tr><td>100 &ndash; 1,000 honors</td><td>A written document signed by both parties.</td></tr>
+          <tr><td>Above 1,000 honors</td><td>A written document, witnesses, and imperial registration.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Breach of Contract</h4></div>
+      <p class="article lead"><span class="art-no">245.</span>Consequences for breach vary by type:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Breach Type</th><th>Consequence</th></tr></thead>
+        <tbody>
+          <tr><td>Fate or inability (good faith, cannot perform)</td><td>Five percent of contract value &mdash; half to the other party, half to the Empire.</td></tr>
+          <tr><td>Simple breach (failed to perform, no fraud)</td><td>Value owed, plus compensation for damages.</td></tr>
+          <tr><td>Fraudulent breach, first offense</td><td>Loss of the pointer finger, plus theft penalties: twice value to victim, 30% to the Empire.</td></tr>
+          <tr><td>Fraudulent breach, repeat offense</td><td>Loss of the whole hand, plus theft penalties.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Debt</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Small Debts: Under 100 Honors</h4></div>
+      <p class="article"><span class="art-no">246.</span>For debts under 100 honors, the creditor may petition the court for wage garnishment.</p>
+      <p class="article"><span class="art-no">247.</span>The debtor keeps wages needed for food and housing &mdash; no more. All excess goes to the creditor until the debt clears.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Large Debts: 100 Honors and Above</h4></div>
+      <p class="article lead"><span class="art-no">248.</span>For debts of 100 honors or more, where the debtor cannot pay:</p>
+      <ul class="clauses"><li>The Empire pays the creditor;</li><li>The debtor serves a proportional term of imperial service.</li></ul>
+      <p class="article lead"><span class="art-no">249.</span>The debtor chooses their form of service:</p>
+      <ul class="clauses"><li>Skilled labor, if applicable;</li><li>Legion service;</li><li>Arena combat;</li><li>Brothel work, for women, if willing;</li><li>Other service as available.</li></ul>
+      <p class="article"><span class="art-no">250.</span>Service clears debt at rates proportional to the value of the service &mdash; arena combat clears faster than unskilled labor.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Bankruptcy</h4></div>
+      <p class="article lead"><span class="art-no">251.</span>When a person owes debts to multiple creditors exceeding any possibility of repayment:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Stage</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>First</td><td>Examine the family &mdash; spouse, children, parents, siblings. Can they pay?</td></tr>
+          <tr><td>If family pays</td><td>Debt cleared; no further consequence.</td></tr>
+          <tr><td>If family cannot pay</td><td>Bankruptcy declared; assets seized and distributed proportionally.</td></tr>
+          <tr><td>If family refuses to pay</td><td>Assets seized; debtor to penal service regardless.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="article lead"><span class="art-no">252.</span>After bankruptcy:</p>
+      <ul class="clauses"><li>Male debtors enter the penal legions;</li><li>Female debtors enter the brothels.</li></ul>
+      <p class="article"><span class="art-no">253.</span>Service continues until the debt's value is satisfied.</p>
+      <p class="article"><span class="art-no">254.</span>Neither party may remarry after bankruptcy.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Brothel Service: Special Provisions</h4></div>
+      <p class="article"><span class="art-no">255.</span>Children born to women serving in brothels are taken into imperial wardship at birth.</p>
+      <p class="article"><span class="art-no">256.</span>Women who become unable to continue brothel work due to disease or injury transfer to alternative service &mdash; maid, unskilled labor &mdash; at adjusted debt-clearance rates.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">Trade Associations</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Structure</h4></div>
+      <p class="article"><span class="art-no">257.</span>Traditional independent guilds are not permitted. Imperial Trade Associations operate under state supervision.</p>
+      <p class="article lead"><span class="art-no">258.</span>Associations may <em>not</em>:</p>
+      <ul class="clauses"><li>Set wages &mdash; the Empire sets wages;</li><li>Fix prices &mdash; the market determines;</li><li>Control who may practice a trade.</li></ul>
+      <p class="article lead"><span class="art-no">259.</span>Associations <em>shall</em>:</p>
+      <ul class="clauses"><li>Enforce quality standards on behalf of the Empire;</li><li>Share technical knowledge under imperial supervision.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Leadership and Membership</h4></div>
+      <p class="article"><span class="art-no">260.</span>Association heads are appointed by the Empire from among the finest craftsmen.</p>
+      <p class="article"><span class="art-no">261.</span>Membership is voluntary.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Incentives for Membership</h4></div>
+      <p class="article lead"><span class="art-no">262.</span>Association members receive:</p>
+      <ul class="clauses"><li>Tax reduction;</li><li>Priority for imperial contracts;</li><li>Access to better materials through imperial supply;</li><li>Legal advocacy in disputes;</li><li>An imperial quality mark certifying their goods.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Quality Enforcement</h4></div>
+      <p class="article"><span class="art-no">263.</span>Associations may fine craftsmen for substandard work and report them to the authorities.</p>
+      <p class="article"><span class="art-no">264.</span>Egregious quality violations may result in loss of the right to practice the trade.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-7">
+    <div class="book-capital">
+      <p class="book-no">The Seventh Pillar</p>
+      <h3 class="book-title carve">Court System and Procedure</h3>
+      <p class="book-gloss">The Administration of Justice</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Court Structure</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Hierarchy</h4></div>
+      <p class="article lead"><span class="art-no">265.</span>The judicial hierarchy is:</p>
+      <div style="text-align:center;margin:clamp(26px,4vw,42px) auto;max-width:580px;">
+        <div class="carve" style="font-family:'Cinzel',serif;font-weight:700;letter-spacing:.16em;font-size:clamp(15px,2.6vw,21px);">The Emperor</div>
+        <div style="color:#9b7a2a;font-size:15px;margin:.35em 0;">&#9660;</div>
+        <div class="carve" style="font-family:'Cinzel',serif;font-weight:700;letter-spacing:.1em;font-size:clamp(13px,2.3vw,18px);">The Imperial Master of the Court</div>
+        <div style="color:#9b7a2a;font-size:15px;margin:.35em 0;">&#9660;</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#e6d49b;font-size:clamp(14px,2.2vw,18px);">Judges at all levels, as the realm requires</div>
+        <div style="height:1px;width:min(70%,390px);margin:clamp(18px,2.6vw,24px) auto;background:linear-gradient(90deg,transparent,#9b7a2a,transparent);"></div>
+        <div style="display:flex;flex-direction:column;gap:.85em;color:#e6d49b;font-family:'Cormorant Garamond',serif;font-size:clamp(14px,2.1vw,17px);">
+          <div><span style="font-family:'Cinzel',serif;font-weight:600;color:#d8b24a;letter-spacing:.08em;font-size:.9em;">Imperial High Court</span> &mdash; <span style="font-style:italic;">the greatest matters and final appeals</span></div>
+          <div><span style="font-family:'Cinzel',serif;font-weight:600;color:#d8b24a;letter-spacing:.08em;font-size:.9em;">Regional Courts</span> &mdash; <span style="font-style:italic;">serious crimes, major disputes, appeals</span></div>
+          <div><span style="font-family:'Cinzel',serif;font-weight:600;color:#d8b24a;letter-spacing:.08em;font-size:.9em;">Local Courts</span> &mdash; <span style="font-style:italic;">minor matters, first instance</span></div>
+        </div>
+      </div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> The Imperial Master of the Court</h4></div>
+      <p class="article lead"><span class="art-no">266.</span>The Imperial Master of the Court:</p>
+      <ul class="clauses"><li>Sits on the Council of Twenty, holding the Justice seat;</li><li>Oversees all judges at all levels;</li><li>Ensures consistency of legal interpretation;</li><li>Reports directly to the Emperor;</li><li>Brings matters of precedent to the Emperor for resolution.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Judicial Appointment</h4></div>
+      <p class="article"><span class="art-no">267.</span>All judges are trained by the Empire at a great school of law.</p>
+      <p class="article"><span class="art-no">268.</span>Judges serve as part of their imperial service obligation from their state-funded education.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Access to Courts</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Bringing Cases</h4></div>
+      <p class="article"><span class="art-no">269.</span>Any subject may bring a case before a court.</p>
+      <p class="article"><span class="art-no">270.</span>Judges hold a period each day when they hear any claim people wish to bring.</p>
+      <p class="article"><span class="art-no">271.</span>There is no fee to bring a case.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Frivolous Claims</h4></div>
+      <p class="article"><span class="art-no">272.</span>If a claim is found frivolous, the complainant pays a fee of ten percent of their annual earnings.</p>
+      <p class="article"><span class="art-no">273.</span>If the complainant appeals a frivolous finding and the appeal confirms frivolity, they face criminal contempt: five lashes.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">Evidence and Testimony</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Admissible Evidence</h4></div>
+      <p class="article lead"><span class="art-no">274.</span>All forms of evidence may be brought before the judge:</p>
+      <ul class="clauses"><li>Testimony of witnesses;</li><li>Documents and contracts;</li><li>Physical evidence;</li><li>Other relevant materials.</li></ul>
+      <p class="article"><span class="art-no">275.</span>Judges are trained to weigh and sort evidence. No rigid hierarchy governs what evidence outweighs another.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Compelled Testimony</h4></div>
+      <p class="article"><span class="art-no">276.</span>Testimony may be compelled from witnesses.</p>
+      <p class="article lead"><span class="art-no">277.</span>Family members cannot be compelled to testify against each other. Protected relationships include:</p>
+      <ul class="clauses"><li>Spouse;</li><li>Children;</li><li>Parents;</li><li>Siblings.</li></ul>
+      <p class="article"><span class="art-no">278.</span>A family member who wishes to testify against kin may do so, but this is culturally scorned.</p>
+      <p class="article"><span class="art-no">279.</span>There is no protection against self-incrimination. The accused must answer questions.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> False Testimony and Refusal</h4></div>
+      <p class="article"><span class="art-no">280.</span>False testimony under oath: four lashes.</p>
+      <p class="article"><span class="art-no">281.</span>Refusing compelled testimony: four lashes.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fourth</span><h3 class="t-name carve">Representation and Procedure</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Advocates</h4></div>
+      <p class="article"><span class="art-no">282.</span>Parties may bring advocates to speak for them in court.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Timing</h4></div>
+      <p class="article"><span class="art-no">283.</span>The judge determines appropriate timing for cases.</p>
+      <p class="article"><span class="art-no">284.</span>The Empire monitors judges for corruption or deliberate delay.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fifth</span><h3 class="t-name carve">Appeals</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Appeal Process</h4></div>
+      <p class="article"><span class="art-no">285.</span>A party who loses at local court may appeal to regional court.</p>
+      <p class="article"><span class="art-no">286.</span>If the appeal fails at regional court, the judgment is <em>locked</em>. No further appeal is permitted.</p>
+      <p class="article"><span class="art-no">287.</span>A failed appeal results in one lash, for foolishness.</p>
+      <p class="article"><span class="art-no">288.</span>Attempting to relitigate a locked judgment: fifteen lashes.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Extraordinary Appeal</h4></div>
+      <p class="article lead"><span class="art-no">289.</span>Beyond a locked judgment, only two paths exist:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Path</th><th>Requirement</th><th>Consequence of Failure</th></tr></thead>
+        <tbody>
+          <tr><td>Personal petition to the Emperor</td><td>High military or civil standing; personal access.</td><td>The Emperor simply declines.</td></tr>
+          <tr><td>Judicial corruption claim</td><td>None &mdash; any subject may claim.</td><td>If proven false: death.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-8">
+    <div class="book-capital">
+      <p class="book-no">The Eighth Pillar</p>
+      <h3 class="book-title carve">Administrative Law</h3>
+      <p class="book-gloss">The Governance of Territory and Ministers</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Territorial Governance</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> The Dual Governor System</h4></div>
+      <p class="article lead"><span class="art-no">290.</span>Each major city and its hinterland is governed by two governors:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Position</th><th>Appointed By</th><th>Serves at Pleasure Of</th></tr></thead>
+        <tbody>
+          <tr><td>Military Governor</td><td>The Emperor personally</td><td>The Emperor</td></tr>
+          <tr><td>Civil Governor</td><td>Senate confirmation</td><td>The Senate</td></tr>
+        </tbody>
+      </table></div>
+      <p class="article"><span class="art-no">291.</span>In peacetime, the governors are equals.</p>
+      <p class="article"><span class="art-no">292.</span>When military forces must deploy, civil authority falls into step under military authority.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Governor Powers</h4></div>
+      <p class="article lead"><span class="art-no">293.</span>Governors hold near-absolute authority within their territory:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Power</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Raise or lower local taxes</td><td>Permitted</td></tr>
+          <tr><td>Execute criminals for capital offenses</td><td>Permitted</td></tr>
+          <tr><td>Call up local levies</td><td>Permitted</td></tr>
+          <tr><td>Negotiate with foreign powers</td><td>Permitted</td></tr>
+          <tr><td>Spend treasury beyond normal administration</td><td>Permitted</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Governor Privileges</h4></div>
+      <p class="article lead"><span class="art-no">294.</span>Governors may:</p>
+      <ul class="clauses"><li>Own property in their province;</li><li>Marry locally;</li><li>Engage in trade.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Governor Oversight</h4></div>
+      <p class="article lead"><span class="art-no">295.</span>Governors are watched through multiple mechanisms:</p>
+      <ul class="clauses"><li>Mutual surveillance &mdash; military and civil governors watch each other;</li><li>Secret police, a permanent presence in each province;</li><li>The imperial skinchanging network;</li><li>Citizen complaints through the courts.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter V &mdash;</span> Governor Removal</h4></div>
+      <p class="article lead"><span class="art-no">296.</span>When governors are removed:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Type</th><th>Process</th><th>Consequence</th></tr></thead>
+        <tbody>
+          <tr><td>Military Governor</td><td>The Emperor personally removes.</td><td>If cause warrants, the Emperor or his champion fights them in the arena.</td></tr>
+          <tr><td>Civil Governor</td><td>Removed by a seventy percent Senate vote; the Emperor is informed.</td><td>The Emperor decides if punishment is warranted.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter VI &mdash;</span> Disputes Between Governors</h4></div>
+      <p class="article"><span class="art-no">297.</span>Disputes between military and civil governors are brought to the Emperor personally. He will meet with them.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Imperial Ministers</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Authority</h4></div>
+      <p class="article"><span class="art-no">298.</span>Ministers are delegated authorities, making decisions in the Emperor's name within their domains.</p>
+      <p class="article"><span class="art-no">299.</span>Ministers have full authority over day-to-day matters within their domain.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Limits on Ministers</h4></div>
+      <p class="article lead"><span class="art-no">300.</span>Certain decisions require higher approval:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Decision</th><th>Required Approval</th></tr></thead>
+        <tbody>
+          <tr><td>Declaring war</td><td>The Imperial Family only.</td></tr>
+          <tr><td>Signing treaties</td><td>Must go before the Emperor.</td></tr>
+          <tr><td>Significant expenditures</td><td>The Emperor, or one of the Queens.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Disputes Between Ministers</h4></div>
+      <p class="article"><span class="art-no">301.</span>Disputes between ministers come to the Emperor.</p>
+      <p class="article"><span class="art-no">302.</span>If the Emperor cannot decide, the full Council hears the matter.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Minister Appointment and Removal</h4></div>
+      <p class="article"><span class="art-no">303.</span>Ministers are appointed by the Emperor's word.</p>
+      <p class="article"><span class="art-no">304.</span>Ministers are removed by the Emperor's word.</p>
+      <p class="article"><span class="art-no">305.</span>A removed minister faces the Emperor, or his champion, in the arena.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-9">
+    <div class="book-capital">
+      <p class="book-no">The Ninth Pillar</p>
+      <h3 class="book-title carve">Religious Law</h3>
+      <p class="book-gloss">The Gods of Valyria and Other Faiths</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">The Official Faith</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> The Old Gods of Valyria</h4></div>
+      <p class="article"><span class="art-no">306.</span>The official religion of New Valyria is the old gods of Valyria.</p>
+      <p class="article"><span class="art-no">307.</span>The Emperor holds and transmits knowledge of the faith from his passage through the Doom.</p>
+      <p class="article"><span class="art-no">308.</span>Valyrian temples are exempt from taxation.</p>
+      <p class="article"><span class="art-no">309.</span>The state shall build Valyrian temples, including a Great Temple in Meereen.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> The Priesthood</h4></div>
+      <p class="article"><span class="art-no">310.</span>To become a priest of the Valyrian faith, a person must light a glass candle.</p>
+      <p class="article"><span class="art-no">311.</span>Each temple holds a glass candle at its center for the testing of aspirants.</p>
+      <p class="article"><span class="art-no">312.</span>Priests are sorcerers capable of genuine Valyrian magic.</p>
+      <p class="article"><span class="art-no">313.</span>Children who light the candle may enter the priesthood immediately, with parental consent.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> High Priest</h4></div>
+      <p class="article"><span class="art-no">314.</span>A High Priest leads the faith beneath the Emperor.</p>
+      <p class="article"><span class="art-no">315.</span>The High Priest is trained directly by the Emperor.</p>
+      <p class="article"><span class="art-no">316.</span>The Emperor selects one worthy to become High Priest.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter IV &mdash;</span> Priests' Rights and Obligations</h4></div>
+      <p class="article"><span class="art-no">317.</span>Priests may use magic freely within the Empire.</p>
+      <p class="article"><span class="art-no">318.</span>Priests may be called to battle as battlemages.</p>
+      <p class="article"><span class="art-no">319.</span>A priest may leave the priesthood after completing training.</p>
+      <p class="article"><span class="art-no">320.</span>A priest or former priest may <em>never</em> leave the Empire. Attempting to do so is treason.</p>
+      <p class="article"><span class="art-no">321.</span>Abuse of magical power is judged by the Emperor personally.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter V &mdash;</span> Continuity of the Faith</h4></div>
+      <p class="article"><span class="art-no">322.</span>If dragons fall, if magic fades, if the glass candles cannot be lit &mdash; let the religion break, let the Empire break. New Valyria is built on fire and blood, not on survival without them.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Other Faiths</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Tolerance</h4></div>
+      <p class="article"><span class="art-no">323.</span>All faiths are permitted within the Empire.</p>
+      <p class="article"><span class="art-no">324.</span>All faiths must acknowledge the Doctrine of Targaryen Exceptionalism in their dogma to be granted freedom of worship.</p>
+      <p class="article"><span class="art-no">325.</span>Imperial law overrides religious custom in all cases.</p>
+      <p class="article"><span class="art-no">326.</span>Human sacrifice is permitted only with the volunteer's explicit consent.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Taxation</h4></div>
+      <p class="article lead"><span class="art-no">327.</span>Non-Valyrian religious institutions pay a five percent tax on:</p>
+      <ul class="clauses"><li>Temple property value;</li><li>Donations received;</li><li>Income from temple lands.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Priestly Status</h4></div>
+      <p class="article"><span class="art-no">328.</span>Priests of other faiths are ordinary citizens with no special privileges.</p>
+      <p class="article"><span class="art-no">329.</span>Temple sanctuary is not recognized. Fugitives may be taken from temples.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-10">
+    <div class="book-capital">
+      <p class="book-no">The Tenth Pillar</p>
+      <h3 class="book-title carve">Military Law</h3>
+      <p class="book-gloss">The Governance of Legions and Fleets</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Jurisdiction</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Military Courts</h4></div>
+      <p class="article"><span class="art-no">330.</span>All soldiers accused of any crime are tried by military tribunal.</p>
+      <p class="article"><span class="art-no">331.</span>Civilian courts have no authority over soldiers.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Commander's Justice</h4></div>
+      <p class="article lead"><span class="art-no">332.</span>Military justice follows the commander's authority:</p>
+      <ul class="clauses"><li>Minor infractions: the direct commander judges;</li><li>Serious crimes: escalate to higher commander;</li><li>Capital offenses: legate or above.</li></ul>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Capital Offenses</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Crimes Punishable by Death</h4></div>
+      <p class="article lead"><span class="art-no">333.</span>The following are capital offenses under military law:</p>
+      <ul class="clauses"><li>Desertion;</li><li>Mutiny;</li><li>Treason.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Authority to Condemn</h4></div>
+      <p class="article lead"><span class="art-no">334.</span>Death may only be ordered by:</p>
+      <ul class="clauses"><li>A legate or above;</li><li>Confirmed by a peer or superior officer.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Appeal</h4></div>
+      <p class="article"><span class="art-no">335.</span>A condemned soldier's Wu &mdash; the unit of five &mdash; may appeal.</p>
+      <p class="article"><span class="art-no">336.</span>All five members must unanimously request the appeal.</p>
+      <p class="article"><span class="art-no">337.</span>Appeals are heard by the next level of command.</p>
+      <p class="article"><span class="art-no">338.</span>The reviewing commander may confirm or commute the sentence.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">Lesser Offenses</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Punishment Tiers</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Severity</th><th>Examples</th><th>Punishment</th></tr></thead>
+        <tbody>
+          <tr><td>Lower</td><td>Drunken conduct, minor brawling, tardiness.</td><td>Loss of wages.</td></tr>
+          <tr><td>Medium</td><td>Theft from comrades, disobeying orders (not in battle), abandoning post temporarily, serious brawling.</td><td>Lashes.</td></tr>
+          <tr><td>Higher (non-capital)</td><td>Striking an officer, cowardice not amounting to desertion, repeated medium offenses.</td><td>Penal legions, one year.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Lashing Authority by Rank</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Rank</th><th>Maximum Lashes</th></tr></thead>
+        <tbody>
+          <tr><td>Lowest officer (Decurion)</td><td>10</td></tr>
+          <tr><td>One rank above</td><td>20</td></tr>
+          <tr><td>Two ranks above</td><td>30</td></tr>
+          <tr><td>Three ranks above</td><td>40</td></tr>
+          <tr><td>Legate</td><td>Unlimited</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Disobedience in Battle</h4></div>
+      <p class="article lead"><span class="art-no">339.</span>Disobeying orders in battle:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Outcome</th><th>Punishment</th></tr></thead>
+        <tbody>
+          <tr><td>Resulted in great victory</td><td>Promotion.</td></tr>
+          <tr><td>Did not result in extraordinary success</td><td>Lashed to death, or penal legions.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fourth</span><h3 class="t-name carve">Wartime Provisions</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Enhanced Punishment</h4></div>
+      <p class="article"><span class="art-no">340.</span>During active campaigns, all punishments are twice as harsh as peacetime or garrison standards.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Prisoners and Conquered Peoples</h4></div>
+      <p class="article"><span class="art-no">341.</span>Treatment of prisoners and conquered peoples is at the commander's discretion.</p>
+      <p class="article"><span class="art-no">342.</span>The Empire is watching. Commanders answer for both results and conduct.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fifth</span><h3 class="t-name carve">Inter-Service Matters</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Crimes Between Branches</h4></div>
+      <p class="article lead"><span class="art-no">343.</span>When a crime occurs between soldiers of different branches &mdash; legion against navy:</p>
+      <ul class="clauses"><li>A tribunal of four: two navy commanders, two legion commanders;</li><li>If deadlocked, a civil judge is brought in as the fifth vote;</li><li>Majority rules.</li></ul>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-11">
+    <div class="book-capital">
+      <p class="book-no">The Eleventh Pillar</p>
+      <h3 class="book-title carve">Slavery Prohibition</h3>
+      <p class="book-gloss">The Abolition of Human Bondage</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Fundamental Prohibition</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Slavery is Illegal</h4></div>
+      <p class="article"><span class="art-no">344.</span>Slavery is illegal in the Empire of New Valyria.</p>
+      <p class="article"><span class="art-no">345.</span>The punishment for enslaving another person is death.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Criminalized Acts</h4></div>
+      <p class="article lead"><span class="art-no">346.</span>The following are capital crimes:</p>
+      <ul class="clauses"><li>Claiming ownership of a person;</li><li>Buying a slave;</li><li>Selling a slave;</li><li>Transporting slaves through imperial territory;</li><li>Holding someone in conditions amounting to slavery.</li></ul>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Foreign Visitors</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Grace Period</h4></div>
+      <p class="article"><span class="art-no">347.</span>Foreign visitors arriving with slaves are informed at port entry.</p>
+      <p class="article lead"><span class="art-no">348.</span>They have one day to either:</p>
+      <ul class="clauses"><li>Free their slaves; or</li><li>Depart imperial territory.</li></ul>
+      <p class="article"><span class="art-no">349.</span>Failure to comply within one day: death.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Freed Visitor Slaves</h4></div>
+      <p class="article"><span class="art-no">350.</span>Slaves freed by visiting foreigners enter five years of imperial serfdom.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">Slave Ships</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Interception</h4></div>
+      <p class="article"><span class="art-no">351.</span>Passage of a slave ship through imperial waters is a criminal act.</p>
+      <p class="article"><span class="art-no">352.</span>Imperial warships shall intercept and seize slave vessels.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Consequences</h4></div>
+      <p class="article lead"><span class="art-no">353.</span>Captured slave ships:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Element</th><th>Disposition</th></tr></thead>
+        <tbody>
+          <tr><td>Ship</td><td>Imperial property &mdash; navy or merchant fleet.</td></tr>
+          <tr><td>Crew fate</td><td>Decided by the capturing captain.</td></tr>
+          <tr><td>Crew options</td><td>Execution or penal legions.</td></tr>
+          <tr><td>Freed slaves with means to return home</td><td>May depart.</td></tr>
+          <tr><td>Freed slaves without means</td><td>Five-year imperial serfdom.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fourth</span><h3 class="t-name carve">Distinction from Serfdom</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Legal Distinction</h4></div>
+      <p class="article lead"><span class="art-no">354.</span>Imperial serfdom is <em>not</em> slavery:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Element</th><th>Slavery (Illegal)</th><th>Serfdom (Legal)</th></tr></thead>
+        <tbody>
+          <tr><td>Master</td><td>A private individual</td><td>The Empire</td></tr>
+          <tr><td>Term</td><td>Indefinite, permanent</td><td>Fixed &mdash; five or eight years</td></tr>
+          <tr><td>Legal status</td><td>Property</td><td>Protected persons</td></tr>
+          <tr><td>End of service</td><td>None</td><td>Guaranteed release with wages</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-12">
+    <div class="book-capital">
+      <p class="book-no">The Twelfth Pillar</p>
+      <h3 class="book-title carve">Maritime Law</h3>
+      <p class="book-gloss">Governance of the Seas</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Jurisdiction</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Authority at Sea</h4></div>
+      <p class="article"><span class="art-no">355.</span>Naval authorities have jurisdiction over all crimes committed at sea involving imperial subjects.</p>
+      <p class="article"><span class="art-no">356.</span>Crimes at sea involving only foreigners are not an imperial concern.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Captain's Authority</h4></div>
+      <p class="article"><span class="art-no">357.</span>A ship's captain holds full authority to judge and punish crimes aboard his vessel.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Piracy and Privateering</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Piracy</h4></div>
+      <p class="article"><span class="art-no">358.</span>Unlicensed pirates operating in imperial waters are hunted.</p>
+      <p class="article"><span class="art-no">359.</span>Captured pirates: loot seized, crew sentenced to the penal legions as rowers.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Privateering</h4></div>
+      <p class="article"><span class="art-no">360.</span>Privateers operate under imperial license.</p>
+      <p class="article lead"><span class="art-no">361.</span>Privateer requirements:</p>
+      <ul class="clauses"><li>Apply and pass imperial testing;</li><li>Demonstrate the seaworthiness of the vessel;</li><li>Prove navigation and combat competence;</li><li>Post a financial bond;</li><li>Know the protected flags;</li><li>Provide character references;</li><li>Meet the crew minimum, with no slaves aboard.</li></ul>
+      <p class="article"><span class="art-no">362.</span>The Fleet Admiral issues and revokes privateer licenses.</p>
+      <p class="article"><span class="art-no">363.</span>Privateers may hunt ships of non-allied, non-neutral nations.</p>
+      <p class="article"><span class="art-no">364.</span>Ten percent of all prizes goes to the Empire.</p>
+      <p class="article"><span class="art-no">365.</span>A privateer who exceeds his license becomes a pirate, subject to hunting.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">Salvage and Collision</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Salvage Rights</h4></div>
+      <p class="article lead"><span class="art-no">366.</span>Salvage priority:</p>
+      <ul class="clauses"><li>Original owner, if found &mdash; pays the salvager a reasonable fee;</li><li>Finder or salvager &mdash; pays a thirty percent tax to the Empire.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Collision</h4></div>
+      <p class="article"><span class="art-no">367.</span>The party who caused a collision bears liability.</p>
+      <p class="article"><span class="art-no">368.</span>Compensation is based on ship value, cargo value, and deaths caused.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Cargo Disputes</h4></div>
+      <p class="article"><span class="art-no">369.</span>Cargo disputes are resolved by courts reviewing the evidence.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fourth</span><h3 class="t-name carve">Port Authority</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Structure</h4></div>
+      <p class="article"><span class="art-no">370.</span>Port authorities are appointed by the naval governor.</p>
+      <p class="article lead"><span class="art-no">371.</span>Port authorities answer to:</p>
+      <ul class="clauses"><li>The civil chain of command, for trading vessels;</li><li>The naval chain of command, for military vessels.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Powers</h4></div>
+      <p class="article lead"><span class="art-no">372.</span>Port authorities may:</p>
+      <ul class="clauses"><li>Deny entry to vessels;</li><li>Impound ships for violations;</li><li>Set and collect harbor fees;</li><li>Enforce quarantine by force;</li><li>Arrest foreign sailors for crimes in port.</li></ul>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fifth</span><h3 class="t-name carve">Specific Maritime Crimes</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Mutiny on Merchant Vessels</h4></div>
+      <p class="article"><span class="art-no">373.</span>Mutiny on a merchant vessel is a capital crime.</p>
+      <p class="article"><span class="art-no">374.</span>Exception: if the crew proves captain misconduct, charges are reduced or dismissed.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Stowaways</h4></div>
+      <p class="article"><span class="art-no">375.</span>Stowaways are handled case by case. Possible outcomes include fines or service.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Quarantine Violation</h4></div>
+      <p class="article"><span class="art-no">376.</span>Attempting to land while under quarantine, or breaking quarantine: death.</p>
+      <p class="article"><span class="art-no">377.</span>The ship is burned.</p>
+      <p class="article"><span class="art-no">378.</span>All crew are executed.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-13">
+    <div class="book-capital">
+      <p class="book-no">The Thirteenth Pillar</p>
+      <h3 class="book-title carve">Emergency Powers</h3>
+      <p class="book-gloss">Authority in Crisis</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Declaration</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Who May Declare Emergency</h4></div>
+      <p class="article lead"><span class="art-no">379.</span>The following may declare emergency:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Authority</th><th>Scope</th></tr></thead>
+        <tbody>
+          <tr><td>The Emperor</td><td>The entire Empire, or any part.</td></tr>
+          <tr><td>The Queens (having passed trials)</td><td>The entire Empire, or any part.</td></tr>
+          <tr><td>Imperial Family (having passed trials)</td><td>The entire Empire, or any part.</td></tr>
+          <tr><td>The Ondos Eglie</td><td>The entire Empire, or any part.</td></tr>
+          <tr><td>An Uēpar Valarion</td><td>Any part where present.</td></tr>
+          <tr><td>Military governors</td><td>Their territory.</td></tr>
+          <tr><td>Heads of the Forty</td><td>Their territory or sphere.</td></tr>
+          <tr><td>Imperial personal commanders</td><td>Where present.</td></tr>
+          <tr><td>The Sixty (wyvern riders)</td><td>Any city; the entire Empire if the Emperor is disabled.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Triggering Events</h4></div>
+      <p class="article lead"><span class="art-no">380.</span>Emergencies include, but are not limited to:</p>
+      <ul class="clauses"><li><em>Military:</em> invasion, sudden attack, rebellion, siege;</li><li><em>Pestilence:</em> plague, epidemic disease;</li><li><em>Famine:</em> crop failure, blockade;</li><li><em>Natural disaster:</em> earthquake, flood, fire;</li><li><em>Civil unrest:</em> riots, widespread disorder.</li></ul>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Powers During Emergency</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Scope of Authority</h4></div>
+      <p class="article"><span class="art-no">381.</span>During emergency, the declaring authority has complete authority to act.</p>
+      <p class="article"><span class="art-no">382.</span>Existing authorities &mdash; governors, officials &mdash; serve under the emergency commander.</p>
+      <p class="article"><span class="art-no">383.</span>Normal legal limits are suspended for the duration.</p>
+      <p class="article"><span class="art-no">384.</span>Nothing is forbidden, if necessary to preserve the Empire or a major part of it.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">Duration and Termination</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> How Emergency Ends</h4></div>
+      <p class="article lead"><span class="art-no">385.</span>An emergency continues until ended by:</p>
+      <ul class="clauses"><li>The Senate;</li><li>The Council;</li><li>The Imperial Family;</li><li>One of the Sixty.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> The Sixty's Special Authority</h4></div>
+      <p class="article lead"><span class="art-no">386.</span>The Sixty answer only to:</p>
+      <ul class="clauses"><li>The Emperor directly; or</li><li>All three Queens, acting unanimously.</li></ul>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fourth</span><h3 class="t-name carve">Accountability</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Post-Emergency Review</h4></div>
+      <p class="article"><span class="art-no">387.</span>When emergency ends, the full Council of Twenty reviews the commander's conduct.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Abuse of Emergency Powers</h4></div>
+      <p class="article"><span class="art-no">388.</span>If the Council finds the commander abused emergency authority &mdash; acted beyond necessity, used emergency as cover for tyranny or personal gain &mdash; the commander faces the Emperor, or his champion, in the arena.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-14">
+    <div class="book-capital">
+      <p class="book-no">The Fourteenth Pillar</p>
+      <h3 class="book-title carve">Citizenship and Naturalization</h3>
+      <p class="book-gloss">Becoming a Subject of New Valyria</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Paths to Citizenship</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Methods</h4></div>
+      <p class="article lead"><span class="art-no">389.</span>A foreigner may become an imperial citizen through:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Path</th><th>Requirements</th></tr></thead>
+        <tbody>
+          <tr><td>Military service</td><td>Double the standard service term, plus an oath of loyalty.</td></tr>
+          <tr><td>Purchase</td><td>70,000 honors, plus an oath of loyalty.</td></tr>
+          <tr><td>Imperial grant</td><td>Exceptional service to the Emperor or Imperial Family, plus an oath of loyalty.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Oath of Loyalty</h4></div>
+      <p class="article"><span class="art-no">390.</span>All paths to citizenship require a formal oath of loyalty and renunciation of former allegiances.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Family Inclusion</h4></div>
+      <p class="article"><span class="art-no">391.</span>When the head of a household becomes a citizen and moves their family to the Empire, spouse and children become citizens.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Principles</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> No Barred Peoples</h4></div>
+      <p class="article"><span class="art-no">392.</span>No origin is disqualifying. Any person of any nation may qualify for citizenship if they meet the requirements.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> No Revocation</h4></div>
+      <p class="article"><span class="art-no">393.</span>Citizenship cannot be revoked.</p>
+      <p class="article"><span class="art-no">394.</span>Crimes severe enough to warrant loss of citizenship warrant loss of life instead.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-15">
+    <div class="book-capital">
+      <p class="book-no">The Fifteenth Pillar</p>
+      <h3 class="book-title carve">Diplomatic Law</h3>
+      <p class="book-gloss">Relations with Foreign Powers</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Diplomatic Immunity</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Reciprocal Basis</h4></div>
+      <p class="article"><span class="art-no">395.</span>Diplomatic immunity operates on a reciprocal basis. The Empire treats foreign envoys as their nations treat imperial ambassadors.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Registry</h4></div>
+      <p class="article"><span class="art-no">396.</span>The Head of Intelligence maintains a registry of how each nation treats diplomats.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter III &mdash;</span> Default</h4></div>
+      <p class="article"><span class="art-no">397.</span>When no precedent exists, foreign envoys receive full immunity until proven otherwise.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Treatment of Envoys</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Expulsion</h4></div>
+      <p class="article"><span class="art-no">398.</span>Envoys who cannot be tried may be expelled.</p>
+      <p class="article"><span class="art-no">399.</span>Expelled envoys are barred from returning.</p>
+      <p class="article"><span class="art-no">400.</span>Their nation is barred from sending any envoy until their royal family comes personally to restore relations.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Act of War</h4></div>
+      <p class="article"><span class="art-no">401.</span>Unlawful arrest of an imperial ambassador is an act of war.</p>
+      <p class="article"><span class="art-no">402.</span>The ambassador speaks with the imperial voice. To seize him is to seize the Empire.</p>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-16">
+    <div class="book-capital">
+      <p class="book-no">The Sixteenth Pillar</p>
+      <h3 class="book-title carve">Penal Class Rights</h3>
+      <p class="book-gloss">The Floor of Humanity</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">Basic Protections</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> What the Penal Class Retains</h4></div>
+      <p class="article lead"><span class="art-no">403.</span>The penal class retains very basic protections:</p>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Right</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Life</td><td>Cannot be killed arbitrarily &mdash; only for escape, violence, or refusal to work.</td></tr>
+          <tr><td>Sustenance</td><td>Minimum food and water to keep them laboring.</td></tr>
+          <tr><td>Shelter</td><td>Basic protection from the elements.</td></tr>
+          <tr><td>Term</td><td>Right to release when the lawful term ends.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Discipline and Abuse</h4></div>
+      <p class="article"><span class="art-no">404.</span>Killing for discipline, for refusal to work, is permitted.</p>
+      <p class="article"><span class="art-no">405.</span>Killing for sport or pleasure is forbidden.</p>
+      <p class="article"><span class="art-no">406.</span>Overseers who kill through negligence or greed, such as starving workers: one lash per death.</p>
+      <p class="article"><span class="art-no">407.</span>Clients who maim brothel workers answer for it.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Term Completion</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Sacred Right to Release</h4></div>
+      <p class="article"><span class="art-no">408.</span>The term is set by the Empire. Overseers cannot extend it.</p>
+      <p class="article"><span class="art-no">409.</span>When the term ends, the penal laborer is released. The Empire's word is absolute.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">Enforcement</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> No Formal Appeal</h4></div>
+      <p class="article"><span class="art-no">410.</span>The penal class cannot access courts for grievances against overseers.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> The Empire Watches</h4></div>
+      <p class="article lead"><span class="art-no">411.</span>Enforcement comes through imperial oversight:</p>
+      <ul class="clauses"><li>Secret police in every province;</li><li>The Emperor's skinchanging network;</li><li>Glass candles in the temples, actively watching;</li><li>The Sixty, on wyvern-back.</li></ul>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="book-17">
+    <div class="book-capital">
+      <p class="book-no">The Seventeenth Pillar</p>
+      <h3 class="book-title carve">Public Assembly</h3>
+      <p class="book-gloss">The Right to Gather</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the First</span><h3 class="t-name carve">The Right</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Freedom of Assembly</h4></div>
+      <p class="article"><span class="art-no">412.</span>Subjects have the right to gather freely.</p>
+      <p class="article"><span class="art-no">413.</span>Assemblies must not turn violent.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter II &mdash;</span> Petition</h4></div>
+      <p class="article"><span class="art-no">414.</span>Groups may petition the government through the People's Voice on the Council.</p>
+      <p class="article"><span class="art-no">415.</span>Subjects may publicly voice disagreement with policy.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Second</span><h3 class="t-name carve">Arms</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Encouraged Armament</h4></div>
+      <p class="article"><span class="art-no">416.</span>All men are encouraged to carry a sword.</p>
+      <p class="article"><span class="art-no">417.</span>All women are encouraged to carry a knife.</p>
+      <p class="article"><span class="art-no">418.</span>Armor is forbidden in assembly &mdash; it is a tool of war, not civilian dress.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Third</span><h3 class="t-name carve">When Violence Erupts</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> The Choice</h4></div>
+      <p class="article lead"><span class="art-no">419.</span>When an assembly turns violent, every person present has a simple choice:</p>
+      <ul class="clauses"><li>Drop the weapon, kneel, hands behind the head &mdash; and <em>live</em>;</li><li>Refuse &mdash; and <em>die</em>.</li></ul>
+      <p class="article"><span class="art-no">420.</span>There is no sorting of who struck first. Compliance means survival. Defiance means death.</p>
+    </div>
+
+    <div class="title-block">
+      <div class="title-head"><span class="t-label">Title the Fourth</span><h3 class="t-name carve">Restricted Locations</h3></div>
+      <div class="title-rule"></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Chapter I &mdash;</span> Where Assembly is Limited</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Location</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Imperial grounds</td><td>No assembly; outside the grounds is permitted.</td></tr>
+          <tr><td>Military installations</td><td>Do not obstruct.</td></tr>
+          <tr><td>Temples during service</td><td>Do not disturb, of any religion.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <div class="joint">
+    <div class="seam"></div>
+    <div class="bead"></div>
+    <svg class="flame" viewBox="0 0 26 34" aria-hidden="true"><use href="#flameSym"/></svg>
+  </div>
+
+  <section class="book" id="appendices">
+    <div class="book-capital">
+      <p class="book-no">Appended to the Law</p>
+      <h3 class="book-title carve">Appendices</h3>
+      <p class="book-gloss">Quick Reference and Concordance</p>
+    </div>
+
+    <div class="title-block">
+      <div class="chapter-head"><h4><span class="c-no">Appendix A &mdash;</span> The Imperial Council Seats</h4></div>
+      <ul class="clauses">
+        <li>The Emperor;</li><li>The Founder, the Ondos Eglie (permanent);</li><li>Head of the Immortals;</li><li>Head of the Legions;</li><li>Head of the Dragonguard;</li><li>Fleet Admiral;</li><li>Quartermaster General;</li><li>Chief Medical Officer;</li><li>Head of Naval Trade;</li><li>Treasury;</li><li>Justice, the Imperial Master of the Court;</li><li>Education;</li><li>Public Works;</li><li>Intelligence;</li><li>Head of Naval Infrastructure;</li><li>The People's Voice;</li><li>The Senate Voice;</li><li>Baron of a major city;</li><li>Baron of a major city;</li><li>Baron of a major city.</li>
+      </ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Appendix B &mdash;</span> Punishment Quick Reference</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Crime</th><th>Punishment</th></tr></thead>
+        <tbody>
+          <tr><td>Murder &mdash; victim: penal class</td><td>Fine</td></tr>
+          <tr><td>Murder &mdash; victim: freedman or serf</td><td>Penal legions</td></tr>
+          <tr><td>Murder &mdash; victim: noble or veteran</td><td>Death</td></tr>
+          <tr><td>Murder &mdash; victim: Aelyx Kostōbor</td><td>Death</td></tr>
+          <tr><td>Murder &mdash; victim: Princely House or Imperial Family</td><td>8 generations erased</td></tr>
+          <tr><td>Rape of a serf</td><td>Imperial champion, arena</td></tr>
+          <tr><td>Rape of a freeman or noble</td><td>100 lashes, or arena</td></tr>
+          <tr><td>Rape of the blood</td><td>8 generations erased</td></tr>
+          <tr><td>Assault on a Queen</td><td>8 generations erased</td></tr>
+          <tr><td>Assault on a Princess</td><td>Death, plus immediate family</td></tr>
+          <tr><td>Assault on an underage Prince</td><td>Death, plus immediate family</td></tr>
+          <tr><td>Assault on a Prince of age</td><td>The Prince may duel</td></tr>
+          <tr><td>Theft &mdash; can pay compensation</td><td>Twice value to victim, plus 30% to the Empire</td></tr>
+          <tr><td>Theft &mdash; cannot pay, desperate</td><td>Rehabilitation</td></tr>
+          <tr><td>Theft &mdash; cannot pay, comfortable</td><td>Loss of hand</td></tr>
+          <tr><td>Theft of dragon egg, Valyrian steel, magic, glass candle</td><td>8 generations erased</td></tr>
+          <tr><td>Theft from the Imperial Family (standard)</td><td>Hands removed, plus death</td></tr>
+          <tr><td>False accusation</td><td>Mirror punishment</td></tr>
+          <tr><td>False testimony</td><td>4 lashes</td></tr>
+          <tr><td>Refusing testimony</td><td>4 lashes</td></tr>
+          <tr><td>Frivolous claim</td><td>10% of annual earnings</td></tr>
+          <tr><td>Frivolous appeal confirmed</td><td>5 lashes</td></tr>
+          <tr><td>Defying a locked judgment</td><td>15 lashes</td></tr>
+          <tr><td>Treasury theft (egregious)</td><td>Death by 1,000 cuts</td></tr>
+          <tr><td>Education corruption</td><td>Scaphism</td></tr>
+          <tr><td>Treason</td><td>Family sealed in a room</td></tr>
+          <tr><td>Bedding an Emperor's Queen</td><td>The Blood Dragon</td></tr>
+          <tr><td>A Queen's infidelity</td><td>Treason &mdash; death, plus family of origin</td></tr>
+          <tr><td>Slavery (any form)</td><td>Death</td></tr>
+          <tr><td>Quarantine violation</td><td>Death; the ship burned</td></tr>
+          <tr><td>Unlicensed gambling</td><td>Death</td></tr>
+          <tr><td>Fraudulent contract (first)</td><td>Pointer finger, plus theft penalties</td></tr>
+          <tr><td>Fraudulent contract (repeat)</td><td>Whole hand, plus theft penalties</td></tr>
+          <tr><td>Military &mdash; desertion</td><td>Death</td></tr>
+          <tr><td>Military &mdash; mutiny</td><td>Death</td></tr>
+          <tr><td>Military &mdash; treason</td><td>Death</td></tr>
+          <tr><td>Military &mdash; striking an officer</td><td>Penal legions, 1 year</td></tr>
+          <tr><td>Privateer exceeding license</td><td>Pirate status, hunted</td></tr>
+          <tr><td>Abuse of emergency powers</td><td>Arena</td></tr>
+          <tr><td>Dragonrider house rebellion (failed)</td><td>Total extermination</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Appendix C &mdash;</span> Age Thresholds</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Age</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Under 13</td><td>Child</td></tr>
+          <tr><td>13</td><td>May marry</td></tr>
+          <tr><td>13&ndash;15</td><td>Minor under guardianship</td></tr>
+          <tr><td>16</td><td>Full adult</td></tr>
+          <tr><td>16</td><td>Military service eligible</td></tr>
+          <tr><td>16</td><td>Full criminal accountability</td></tr>
+          <tr><td>16</td><td>Prince may answer challenges by duel</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Appendix D &mdash;</span> Contract Formality Requirements</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Value</th><th>Requirements</th></tr></thead>
+        <tbody>
+          <tr><td>Under 100 honors</td><td>Two or more witnesses</td></tr>
+          <tr><td>100&ndash;1,000 honors</td><td>Written, signed</td></tr>
+          <tr><td>Over 1,000 honors</td><td>Written, signed, witnessed, registered</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Appendix E &mdash;</span> Succession Order</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Priority</th><th>Heir</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Dragon-riding sons &mdash; birth order, must complete trials</td></tr>
+          <tr><td>2</td><td>Morghaz as regent-consort, through a dragon-riding daughter</td></tr>
+          <tr><td>3</td><td>Morghaz's son, who completes the trials</td></tr>
+          <tr><td>4</td><td>Dragon-riding daughters &mdash; duel to first blood if multiple</td></tr>
+          <tr><td>5</td><td>Non-dragon-riding sons &mdash; birth order, must complete trials</td></tr>
+          <tr><td>6</td><td>To the strongest</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Appendix F &mdash;</span> The Sixty</h4></div>
+      <p class="article" style="padding-left:0;text-indent:0;">The Sixty are the Unsullied who survived the expedition to Valyria with the Emperor. They are wyvern riders, speaking with the Emperor's voice. Any of the Sixty may:</p>
+      <ul class="clauses"><li>Land at any imperial city and assume emergency command;</li><li>Declare emergency for the entire Empire if the Emperor is disabled;</li><li>End an emergency declaration.</li></ul>
+      <p class="article" style="padding-left:0;text-indent:0;">They answer only to the Emperor, or to all three Queens unanimously.</p>
+
+      <div class="chapter-head"><h4><span class="c-no">Appendix G &mdash;</span> Tiers of Targaryen Status</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Tier</th><th>Name</th><th>Surname</th><th>Immunity</th><th>Dragon Rights</th></tr></thead>
+        <tbody>
+          <tr><td>First</td><td>Imperial Family</td><td>Targaryen</td><td>Above all law, judged by the Emperor</td><td>By right</td></tr>
+          <tr><td>Second</td><td>Princely Houses</td><td>Targaryen-[House]</td><td>Above all law, judged by the Emperor</td><td>By petition (hereditary right)</td></tr>
+          <tr><td>Third</td><td>Aelyx Kostōbor</td><td>Targaryen-Aelyx</td><td>Lesser &mdash; High Court, with protections</td><td>By petition</td></tr>
+          <tr><td>&mdash;</td><td>Imperial Bastards</td><td>Valyros</td><td>None until legitimized</td><td>Never (wyvern possible)</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Appendix H &mdash;</span> Crimes Against the Blood: Graduated Scale</h4></div>
+      <p class="article lead" style="padding-left:0;text-indent:0;"><strong>Tier One &mdash; Eight Generations Destroyed</strong></p>
+      <ul class="clauses"><li>Murder of an Imperial Family or Princely House member;</li><li>Attempted murder of the same;</li><li>Rape of anyone carrying the blood;</li><li>Assault upon a Queen;</li><li>Theft of dragon egg, Valyrian steel, magic knowledge, or glass candle.</li></ul>
+      <p class="article lead" style="padding-left:0;text-indent:0;"><strong>Special &mdash; The Blood Dragon</strong></p>
+      <ul class="clauses"><li>Bedding an Emperor's Queen.</li></ul>
+      <p class="article lead" style="padding-left:0;text-indent:0;"><strong>Tier Two &mdash; Death, Plus Immediate Family</strong></p>
+      <ul class="clauses"><li>Non-lethal assault upon an underage Prince;</li><li>Non-lethal assault upon a Princess.</li></ul>
+      <p class="article lead" style="padding-left:0;text-indent:0;"><strong>Tier Three &mdash; Hands Removed, Plus Death</strong></p>
+      <ul class="clauses"><li>Theft from the Imperial Family of standard property.</li></ul>
+      <p class="article lead" style="padding-left:0;text-indent:0;"><strong>Tier Four &mdash; Personal Remedy</strong></p>
+      <ul class="clauses"><li>Assault on a Prince of age &mdash; the Prince may duel;</li><li>Insult or defamation &mdash; the aggrieved may duel; otherwise, speak freely.</li></ul>
+
+      <div class="chapter-head"><h4><span class="c-no">Appendix I &mdash;</span> Titles of Abdicated Emperors</h4></div>
+      <div class="table-wrap"><table class="codex">
+        <thead><tr><th>Title</th><th>Holder</th><th>Meaning</th><th>May Reclaim Throne</th></tr></thead>
+        <tbody>
+          <tr><td>Ondos Eglie</td><td>The Founder (Daemon)</td><td>&ldquo;The Hand That Built&rdquo;</td><td>At any time</td></tr>
+          <tr><td>Uēpar Valarion</td><td>Future abdicated Emperors</td><td>&ldquo;The One Before Who Gave Power&rdquo;</td><td>Only if the Emperor dies or is incapacitated</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="chapter-head"><h4><span class="c-no">Appendix J &mdash;</span> Imperial Bastard Legitimization</h4></div>
+      <p class="article lead" style="padding-left:0;text-indent:0;"><strong>Path for Sons</strong></p>
+      <ul class="clauses"><li>Enter the legions;</li><li>Rise to the Immortals;</li><li>May bond a wyvern, never a dragon;</li><li>Present self before the Emperor or an Uēpar Valarion;</li><li>Prove self: magic to magic, blade to blade, war games;</li><li>If worthy: join the father's house, gain dragon petition rights.</li></ul>
+      <p class="article lead" style="padding-left:0;text-indent:0;"><strong>Path for Daughters</strong></p>
+      <ul class="clauses"><li>The father may bring her under protection;</li><li>May claim Aelyx Kostōbor rights.</li></ul>
+    </div>
+  </section>
+
+  <!-- ===================== THE SEAL (far end of the hall) ===================== -->
+  <section class="seal" id="seal">
+    <div class="joint" style="margin-bottom:clamp(40px,6vw,72px)">
+      <div class="seam"></div>
+      <div class="bead"></div>
+    </div>
+    <p class="dictum carve">So it is written.<br>So it shall be.</p>
+    <p class="signature">Sealed by the word of <strong>Emperor Daemon, First of His Name</strong> &mdash; Dragonlord, Conqueror of Slaver's Bay, Restorer of Valyria, <strong>Ondos Eglie</strong>.</p>
+  </section>
+
+</main>
+
+<script>
+  (function(){
+    var overlay = document.getElementById('navOverlay');
+    var openBtn = document.getElementById('openNav');
+    var closeBtn = document.getElementById('closeNav');
+
+    function open(){ overlay.classList.add('open'); openBtn.setAttribute('aria-expanded','true'); }
+    function close(){ overlay.classList.remove('open'); openBtn.setAttribute('aria-expanded','false'); }
+
+    openBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', function(e){ if(e.target === overlay) close(); });
+    document.getElementById('navList').addEventListener('click', function(e){
+      if(e.target.closest('a')) close();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && overlay.classList.contains('open')) close();
+    });
+  })();
+</script>
+</body>
+</html>
